@@ -9,7 +9,8 @@
 <style>
 :root{--bg:#fff;--ink:#10131a;--soft:#4a5262;--blue:#0b4f8a;--field:#0b4f8a;--red:#c1121f;--line:#cfd8e3;--tint:#eaf2fa;--redtint:#fdecee}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1217;--ink:#eef1f6;--soft:#b3bccb;--blue:#7fbcf2;--field:#0b3a66;--red:#ff7a80;--line:#333c4a;--tint:#18222f;--redtint:#351a1f}}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--soft:light-dark(#4a5262,#b3bccb);--blue:light-dark(#0b4f8a,#7fbcf2);--field:light-dark(#0b4f8a,#0b3a66);--red:light-dark(#c1121f,#ff7a80);--line:light-dark(#cfd8e3,#333c4a);--tint:light-dark(#eaf2fa,#18222f);--redtint:light-dark(#fdecee,#351a1f)}
+:root{color-scheme:light dark}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--soft:light-dark(#4a5262,#b3bccb);--blue:light-dark(#0b4f8a,#7fbcf2);--field:light-dark(#0b4f8a,#0b3a66);--red:light-dark(#c1121f,#ff7a80);--line:light-dark(#cfd8e3,#333c4a);--tint:light-dark(#eaf2fa,#18222f);--redtint:light-dark(#fdecee,#351a1f)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -28,7 +29,7 @@ input:not([type=checkbox]),select{width:100%;min-height:46px;padding:8px 12px;bo
 <body>
 <style>
 .head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px)}.head h1{font-size:clamp(24px,3.2vw,38px)}.head p{margin:2px 0 0}.head .btn{flex:none}
-.stage{position:relative;height:min(calc(100svh - 130px),800px);min-height:590px;display:flex;flex-direction:column;background:#083b68;color:#fff;color-scheme:light;overflow:hidden}
+.stage{position:relative;height:min(calc(100vh - 130px),800px);height:min(calc(100svh - 130px),800px);min-height:590px;display:flex;flex-direction:column;background:#083b68;color:#fff;color-scheme:light;overflow:hidden}
 .stage.full{position:fixed;inset:0;z-index:8;height:100%;min-height:0}
 .view{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
 .world{position:absolute;inset:0;transform-origin:0 0;direction:ltr}.world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -416,7 +417,7 @@ const boot=d=>{
  let sl;try{sl=localStorage.getItem('map-lang')}catch{}
  S=Object.assign({lang:location.hash==='#en'?'en':location.hash==='#ar'?'ar':sl==='en'?'en':'ar',open:innerWidth>1020?[0,1,2,3,4,5]:[0],cur:null,step:0,seen:[],nt:false,full:false,ap:0,q:'',vq:'',done:[],sent:null,f:{nm:'أحمد سالم',job:'محاسب',co:0,dt:iso(s0),n:need.filter(n=>n[2]).map(n=>n[0])}},d&&d.f?d:{});
  $('nm').value=S.f.nm;$('job').value=S.f.job;$('co').selectedIndex=S.f.co;$('dt').value=S.f.dt;$('q').value=S.q;$('vq').value=S.vq;
- if(!S.sent)S.sent=structuredClone(S.f);
+ if(!S.sent)S.sent=JSON.parse(JSON.stringify(S.f));
  lang();
 };
 const stat=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dataset.en]);
@@ -475,7 +476,7 @@ $('lang').onclick=()=>{S.lang=en()?'ar':'en';try{localStorage.setItem('map-lang'
 $('all').onclick=()=>{S.open=S.open.length===6?[]:[0,1,2,3,4,5];map()};
 $('q').oninput=e=>{S.q=e.target.value;map()};$('vq').oninput=e=>{S.vq=e.target.value;ven()};
 $('f').addEventListener('input',()=>read());
-$('f').onsubmit=e=>{e.preventDefault();read();S.sent=structuredClone(S.f);S.done=[];sim();$('res').scrollIntoView({block:'nearest'})};
+$('f').onsubmit=e=>{e.preventDefault();read();S.sent=JSON.parse(JSON.stringify(S.f));S.done=[];sim();$('res').scrollIntoView({block:'nearest'})};
 $('res').addEventListener('change',e=>{const t=e.target.dataset.t;if(!t)return;S.done=e.target.checked?[...S.done,t]:S.done.filter(x=>x!==t);sim();$('res').querySelectorAll('.dep').forEach(d=>d.style.animation='none');[...$('res').querySelectorAll('[data-t]')].find(x=>x.dataset.t===t)?.focus()});
 $('pick').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){S.ap=+a.dataset.a;appr()}});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
