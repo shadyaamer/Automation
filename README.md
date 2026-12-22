@@ -1,9 +1,10 @@
-# خريطة أتمتة الشركة | Company automation map
+# كيف تمشي طلبات الشركة تلقائياً؟ | How company requests can run by themselves
 
-خريطة ذهنية تفاعلية بتشتغل كعرض تقديمي، عن أتمتة طلبات الشركة وبنك المعلومات باستخدام Microsoft 365 وDynamics 365.
+شرح تفاعلي مبسط بالعربية والإنجليزية، مناسب لأي قارئ من خارج الشركة أو من خارج مجال التقنية.
 
-An interactive mind map that doubles as a zooming presentation, about automating company requests and building a knowledge hub on Microsoft 365 and Dynamics 365.
+A simple interactive explainer in Arabic and English, for readers outside the company or outside IT.
 
-- عربي وإنجليزي / Arabic and English (add `#en` or `#ar` to the link)
-- صفحة واحدة `index.html` من غير خطوات بناء / One `index.html`, no build step
-- كل البيانات المعروضة تجريبية / All data shown is sample data
+- `index.html`: الشرح المبسط / The simple version
+- `full.html`: النسخة التفصيلية بخطوات التنفيذ والتراخيص / The detailed version, with build steps and licences
+- أضف `#en` أو `#ar` إلى الرابط لاختيار اللغة / Add `#en` or `#ar` to the link to choose the language
+- كل البيانات المعروضة أمثلة للتوضيح / All data shown is sample data

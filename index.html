@@ -3,484 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>خريطة أتمتة الشركة</title>
-<meta name="claude:search" content="Interactive mind map that is also a zooming presentation, in Arabic and English, for company automation and a knowledge hub on Microsoft 365 and Dynamics 365. Start the show to fly into each circle, or open one directly, with full screen and speaker notes. Below it: every item with build steps, a new-hire form demo, approval paths and sample vendor status. Deep blue, white and red.">
+<title>كيف تمشي طلبات الشركة تلقائياً</title>
+<meta name="description" content="شرح مبسط وتفاعلي بالعربية والإنجليزية: الموظف يطلب من مكان واحد، فيصل الطلب وحده إلى من ينفذه.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
-:root{--bg:#fff;--ink:#10131a;--soft:#4a5262;--blue:#0b4f8a;--field:#0b4f8a;--red:#c1121f;--line:#cfd8e3;--tint:#eaf2fa;--redtint:#fdecee}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1217;--ink:#eef1f6;--soft:#b3bccb;--blue:#7fbcf2;--field:#0b3a66;--red:#ff7a80;--line:#333c4a;--tint:#18222f;--redtint:#351a1f}}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--soft:light-dark(#4a5262,#b3bccb);--blue:light-dark(#0b4f8a,#7fbcf2);--field:light-dark(#0b4f8a,#0b3a66);--red:light-dark(#c1121f,#ff7a80);--line:light-dark(#cfd8e3,#333c4a);--tint:light-dark(#eaf2fa,#18222f);--redtint:light-dark(#fdecee,#351a1f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,60px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
-h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.35;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(25px,3vw,36px)}h3{font-size:18px}
-p{margin:8px 0 0;max-width:66ch}.soft{color:var(--soft)}.note{font-size:14px;color:var(--soft)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.btn{min-height:44px;padding:8px 18px;border:1.5px solid var(--blue);border-radius:8px;background:none;color:var(--blue);font-weight:600}
-.btn.main{background:var(--field);border-color:var(--field);color:#fff}
-input:not([type=checkbox]),select{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#10131a;font:18px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,b{font-family:Alexandria,Tahoma,sans-serif}h1,h2,h3{line-height:1.4;margin:0;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #c1121f;outline-offset:2px}
+.band{padding:clamp(32px,5vw,64px) max(4vw,16px)}.in{max-width:1080px;margin:auto}.band h2{font-size:clamp(24px,3vw,36px)}.lead{color:#465066;max-width:60ch;margin-top:8px}
+.head{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px max(4vw,16px)}.head h1{font-size:clamp(21px,3vw,36px)}.head p{color:#465066}
+.lang{flex:none;min-height:46px;border:0;border-radius:8px;background:#0b4f8a;color:#fff;padding:6px 18px;font-weight:600}
+@media(max-width:700px){.head p{font-size:15px;line-height:1.5}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<header class="head"><div><h1 data-en="How company requests can run by themselves">كيف تمشي طلبات الشركة تلقائياً؟</h1><p data-en="An employee asks in one place, and the request reaches the right person by itself.">يطلب الموظف من مكان واحد، فيصل الطلب وحده إلى من ينفذه.</p></div><button class="lang" id="lang" type="button">English</button></header>
+
 <style>
-.head{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px)}.head h1{font-size:clamp(24px,3.2vw,38px)}.head p{margin:2px 0 0}.head .btn{flex:none}
-.stage{position:relative;height:min(calc(100svh - 130px),800px);min-height:590px;display:flex;flex-direction:column;background:#083b68;color:#fff;color-scheme:light;overflow:hidden}
+.stage{position:relative;height:min(calc(100svh - var(--hd,112px)),780px);min-height:540px;display:flex;flex-direction:column;background:#083b68;color:#fff;overflow:hidden}
 .stage.full{position:fixed;inset:0;z-index:8;height:100%;min-height:0}
 .view{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
-.world{position:absolute;inset:0;transform-origin:0 0;direction:ltr}.world>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.world line{stroke:#7fbcf2;stroke-width:2.5;opacity:.7;stroke-dasharray:1;stroke-dashoffset:0}
-.nd{position:absolute;border:0;border-radius:50%;translate:-50% -50%;display:grid;place-content:center;justify-items:center;text-align:center;padding:6px;font:700 15px/1.35 Alexandria,Tahoma,sans-serif;transition:scale .25s}
-.nd span{max-width:88%}.nd:hover{scale:1.07}.nd svg{width:38%;height:auto;display:block;margin-bottom:5px}.nd span,.nd svg{transition:opacity .25s}
-.nd.w{background:#fff;color:#0b4f8a}.nd.p{background:#d5e7f8;color:#083b68}.nd.b{background:#0f62a8;color:#fff}.nd.r{background:#c1121f;color:#fff}
-.nd.seen{box-shadow:0 0 0 5px #083b68,0 0 0 8px #7fbcf2}.nd.root0{font-size:21px;animation:beat 3.2s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 16px #c1121f40}}
+.world{position:absolute;inset:0;transform-origin:0 0;direction:ltr}.world>svg{position:absolute;inset:0;width:100%;height:100%}.world line{stroke:#7fbcf2;stroke-width:3}
+.nd{position:absolute;border:0;border-radius:50%;translate:-50% -50%;display:grid;place-content:center;justify-items:center;text-align:center;padding:6px;font:700 18px/1.35 Alexandria,Tahoma,sans-serif;transition:scale .25s}.nd:hover{scale:1.06}
+.nd svg{width:36%;margin-bottom:6px}.nd span,.nd svg{transition:opacity .25s}.w{background:#fff;color:#0b4f8a}.p{background:#d5e7f8;color:#083b68}.b{background:#0f62a8;color:#fff}.r{background:#c1121f;color:#fff}
+.nd.root0{font-size:23px;animation:beat 3.2s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 16px #c1121f40}}.nd.seen{box-shadow:0 0 0 5px #083b68,0 0 0 8px #7fbcf2}
 .zoom .nd{pointer-events:none;box-shadow:none;animation:none}.zoom .nd span,.zoom .nd svg{opacity:0}
-.sc{position:absolute;inset:0;display:flex;overflow:auto;padding:22px max(5vw,18px);opacity:0;visibility:hidden}.sc.on{opacity:1;visibility:visible;transition:opacity .3s}
-.sc>div{margin:auto;width:100%;max-width:1120px}.sc h2{font-size:clamp(23px,3.4vw,46px)}.sc .sub{font-size:clamp(16px,1.6vw,21px);max-width:60ch}
-.sc.w,.sc.p{color:#10131a}.sc.w h2,.sc.p h2{color:#0b4f8a}
-.sc.on .a{animation:pop .45s calc(var(--i)*110ms) both}@keyframes pop{from{opacity:0;transform:translateY(22px)}}
-.g{display:grid;gap:14px;margin-top:clamp(16px,2.4vw,30px)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.k{border-radius:14px;padding:18px 20px;background:#eaf2fa;color:#10131a}.k b{display:block;font:700 clamp(17px,1.7vw,22px)/1.45 Alexandria,Tahoma,sans-serif}.k span{display:block;font-size:clamp(15px,1.3vw,18px);line-height:1.6}
-.sc.p .k,.sc.b .k,.sc.r .k{background:#fff}.k.d{background:#0b4f8a!important;color:#fff}.k.e{background:#c1121f!important;color:#fff}.k svg{width:100%;height:clamp(90px,17vh,170px);display:block;margin-bottom:10px}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.ch button{min-height:44px;border:1.5px solid currentColor;border-radius:24px;background:none;padding:6px 16px;font-weight:600;font-size:15px}.sc.w .ch,.sc.p .ch{color:#0b4f8a}.ch button:hover{background:#7fbcf233}
-.flow{display:grid;grid-template-columns:minmax(0,4fr) 70px minmax(0,6fr);align-items:center;margin-top:24px}.flow>svg{width:100%;height:100%;align-self:stretch}[dir=ltr] .flow>svg{transform:scaleX(-1)}.flow .rows{display:grid;gap:9px}.rows .k{padding:10px 18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:24px;align-items:center}
-.card0{background:#fff;color:#10131a;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px #0003}.card0>b{display:block;background:#10131a;color:#fff;padding:12px 20px}.card0>div{padding:16px 20px}.card0 p{margin:0 0 6px}.yn{display:flex;gap:10px;margin-top:12px}.yn button{flex:1;min-height:46px;border-radius:8px;border:1.5px solid #c1121f;background:#fff;color:#a50f1a;font-weight:600}.yn button:first-child{background:#0b4f8a;border-color:#0b4f8a;color:#fff}.ok{font-weight:600;color:#0b4f8a}
-.vs{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;margin-bottom:9px}.vs i{font-style:normal;font-weight:600;font-size:15px;color:#0b4f8a;white-space:nowrap}.vs i.x{color:#b3101c}
-.gt{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:9px 16px;margin-top:22px;align-items:center}.gt b{font-size:clamp(15px,1.5vw,20px);line-height:1.4}.gt div{background:#0b4f8a1c;border-radius:8px;height:clamp(38px,7vh,56px)}.gt i{display:flex;align-items:center;justify-content:center;height:100%;border-radius:8px;background:#0b4f8a;color:#fff;font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
-.notes{background:#fff;color:#10131a;padding:10px max(4vw,16px);font-size:15px}.notes p{margin:0;max-width:90ch}
-.bar{display:flex;align-items:center;gap:8px;padding:9px max(3vw,10px);background:#062c4f}.bar button{min-height:46px;border:1.5px solid #7fbcf2;border-radius:8px;background:none;color:#fff;padding:6px 14px;font-weight:600;white-space:nowrap}.bar .go{background:#fff;color:#083b68;border-color:#fff}.bar button:disabled{opacity:.4}
-.dots{flex:1;display:flex;gap:4px;justify-content:center}.dots i{height:6px;flex:1;max-width:34px;border-radius:3px;background:#ffffff40}.dots i.on{background:#7fbcf2}
-@media(max-width:820px){.nd{font-size:13px;line-height:1.3}.nd.root0{font-size:16px}.nd svg{margin-bottom:1px;width:32%}.nd{font-size:12.5px}.gt i{font-size:12px}.sc{padding:14px 16px}.g{gap:9px;margin-top:14px}.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.k{padding:11px 14px}.k span{line-height:1.5}.g3 .k.pic{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 12px;align-items:center}.k.pic svg{height:76px;margin:0}
-.flow{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.flow>svg{display:none}.flow .rows{gap:6px}.rows .k{padding:7px 14px;grid-template-columns:112px minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}.duo .g{margin-top:0}.vs{padding:8px 14px;margin-bottom:6px}.gt{grid-template-columns:minmax(0,118px) minmax(0,1fr)}.ch{margin-top:12px;gap:6px}.ch button{padding:4px 12px;font-size:14px}.bar{gap:6px}.bar button{padding:6px 11px;font-size:15px}.dots{display:none}.bar button{flex:1 1 auto;padding:6px 7px;font-size:14px}.head{flex-wrap:nowrap;padding-block:12px}.head h1{font-size:20px}.head p{display:none}.stage{height:calc(100svh - 92px)}.stage.full{height:100%}.ch{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.ch button{flex:none}.vs:nth-child(n+4 of .vs){display:none}.card0>b{padding:8px 16px}.card0>div{padding:11px 16px}}
+.sc{position:absolute;inset:0;display:flex;overflow:auto;padding:20px max(5vw,18px);opacity:0;visibility:hidden}.sc.on{opacity:1;visibility:visible;transition:opacity .3s}.sc>div{margin:auto;width:100%}
+.sc h2{font-size:clamp(24px,3.2vw,42px)}.sc.w,.sc.p{color:#10131a}.sc.w h2,.sc.p h2{color:#0b4f8a}.sc .say{font-size:clamp(17px,1.7vw,21px);margin-top:6px;max-width:62ch}
+.sc.on .a{animation:pop .45s calc(var(--i)*160ms) both}@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}.k{background:#fff;color:#10131a;border-radius:16px;padding:20px 22px}.sc.w .k{background:#eaf2fa}.k b{display:block;font-size:21px;line-height:1.45}.k svg{display:block;width:100%;height:130px;margin-bottom:10px}
+.steps .k{text-align:center;position:relative}.steps .k svg{height:92px;color:#c1121f}.steps .k:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-19px;width:20px;height:20px;background:#fff;rotate:45deg;translate:0 -50%;border-radius:3px}
+.sp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;margin-top:24px;align-items:center}
+.red{background:#c1121f!important;color:#fff!important}.big b{font-size:26px}
+.li{display:flex;align-items:center;gap:14px;background:#eaf2fa;color:#10131a;border-radius:12px;padding:11px 18px;margin:0 0 9px}.sc.p .li,.sc.b .li{background:#fff}.li b{font-size:18px;line-height:1.4}.li span{flex:1}.li i{font-style:normal;font-weight:600;color:#0b4f8a;white-space:nowrap}.li i.x{color:#b3101c}.li .tk{flex:none;width:28px;height:28px;border-radius:50%;background:#0b4f8a;color:#fff;padding:5px}
+.card{background:#fff;color:#10131a;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px #0003}.card>b{display:block;background:#10131a;color:#fff;padding:12px 20px}.card>div{padding:18px 20px}.yn{display:flex;gap:10px;margin-top:14px}.yn button{flex:1;min-height:50px;border-radius:9px;border:2px solid #c1121f;background:#fff;color:#a50f1a;font-weight:600}.yn button:first-child{background:#0b4f8a;border-color:#0b4f8a;color:#fff}.ok{color:#0b4f8a;font-weight:600}
+.qa{display:grid;gap:12px;margin-top:22px}.qa div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:center}.qa p{border-radius:18px;padding:12px 20px}.qa p:first-child{background:#0b4f8a;color:#fff;font-weight:600}.qa p+p{background:#fff}
+.tl{display:grid;gap:9px;margin-top:22px}.tl div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;background:#eaf2fa;border-radius:12px;padding:12px 20px;align-items:center}.tl b{direction:ltr;text-align:end;color:#0b4f8a}[dir=ltr] .tl b{text-align:start}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:#062c4f}.bar button{min-height:48px;border:1.5px solid #7fbcf2;border-radius:9px;background:none;color:#fff;padding:6px 18px;font-weight:600;white-space:nowrap}.bar .go{background:#fff;color:#083b68;border-color:#fff}.bar button:disabled{display:none}.cnt{flex:1;text-align:center;white-space:nowrap;font-size:16px;color:#cfe4f7}
+@media(max-width:820px){.nd{font-size:14.5px;line-height:1.3}.nd.root0{font-size:17px}.nd svg{margin-bottom:2px}.sc{padding:14px 16px}.g{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}.k{padding:13px 16px}.k b{font-size:18px}.g .k{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;align-items:center;text-align:start}.k svg,.steps .k svg{height:70px;margin:0}.steps .k:not(:last-child)::after{top:auto;bottom:-20px;inset-inline-end:auto;inset-inline-start:48px;translate:0 0}
+.k,.li,.qa p,.tl div{font-size:16px;line-height:1.55}.sp{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}.big b{font-size:20px}.li{padding:9px 14px;margin-bottom:7px}.li b{font-size:16px}.qa{gap:14px;margin-top:16px}.qa div{grid-template-columns:minmax(0,1fr);gap:5px}.qa p{padding:8px 16px}.qa p:first-child{justify-self:start}.qa p+p{justify-self:end}.tl div{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 16px}.tl b{text-align:start;direction:inherit}.bar{gap:7px}.bar button{padding:6px 11px;font-size:15px}.cnt{font-size:14px}}
 </style>
-<header class="head"><div><h1 data-en="Company automation and knowledge hub map">خريطة أتمتة الشركة وبنك المعلومات</h1><p class="soft" data-en="Start the show and fly from idea to idea, or open any circle directly.">ابدأ العرض وانتقل من فكرة للتانية، أو افتح أي دايرة مباشرة.</p></div><button class="btn main" id="lang" type="button" lang="en">English</button></header>
-<style>
-.summary{padding:clamp(22px,3.5vw,44px) max(4vw,16px);background:var(--tint)}
-.summary .in{max-width:1240px;margin:auto}
-.summary .lead{font-size:clamp(17px,2vw,21px);max-width:78ch}
-.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.layer{background:var(--bg);border:1.5px solid var(--line);border-top:6px solid var(--blue);border-radius:14px;padding:18px 20px}
-.layer:nth-child(2){border-top-color:var(--red)}
-.layer b{display:block;font:700 19px/1.45 Alexandria,Tahoma,sans-serif;margin-bottom:6px}
-.layer span{color:var(--soft)}
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:20px 0 0;padding-inline-start:22px}
-.rules li{line-height:1.65}
-@media(max-width:820px){.layers,.rules{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="summary"><div class="in">
-<h2 data-en="In short: one form moves the whole company">باختصار: فورم واحد يحرّك الشركة كلها</h2>
-<p class="lead" data-en="Today, a simple request — a new employee, a leave, a purchase — travels between departments by messages and phone calls, and information lives in scattered files. This proposal uses the tools the company already has (Microsoft 365 and Dynamics 365) so that one form sends every department its task automatically, approvals are recorded, and every employee finds the answer in one place.">النهارده طلب بسيط — موظف جديد أو إجازة أو عملية شراء — بيلف بين الإدارات برسائل ومكالمات، والمعلومات متفرقة في ملفات محدش عارف أحدثها. العرض ده بيستخدم الأدوات اللي الشركة عندها أصلًا (Microsoft 365 وDynamics 365) عشان فورم واحد يبعت لكل إدارة مهمتها تلقائيًا، والاعتمادات تتسجل، وكل موظف يلاقي الإجابة في مكان واحد.</p>
-<p class="lead" data-en="Example: HR hires a new accountant. One form, and IT prepares the laptop and accounts, Procurement prepares the supplies, Payroll opens the file, and the manager receives a first-week plan — without a single chasing message."><b>مثال:</b> HR عيّن محاسب جديد. فورم واحد، فـIT يجهز اللابتوب والحسابات، والمشتريات تجهز المستلزمات، والرواتب تفتح الملف، والمدير توصله خطة أول أسبوع — من غير ولا رسالة متابعة واحدة.</p>
-<div class="layers">
-<div class="layer"><b data-en="1 · Requests without chasing">١ · طلبات من غير لف</b><span data-en="Every request has one form, one approval path and one place of record. When HR fills in the new-hire form, tasks are created automatically: IT prepares the account, device and access; Procurement and Admin prepare what is needed; the manager prepares the first-week plan. Each task has an owner, a deadline, reminders and escalation.">كل طلب له فورم واحد ومسار اعتماد ومكان حفظ واحد. لما HR يملا فورم التعيين، تتولد مهام تلقائيًا: IT تجهز الحساب والجهاز والصلاحيات، والمشتريات والإدارية تجهز المستلزمات، والمدير يجهز خطة أول أسبوع. وكل مهمة لها مسؤول وموعد نهائي وتذكير وتصعيد لو اتأخرت.</span></div>
-<div class="layer"><b data-en="2 · One place for answers">٢ · مكان واحد للإجابات</b><span data-en="One SharePoint portal: the company manual and policies, how departments relate, new-hire orientation, each department's forms and procedures, and frequent questions. Approved and blocked vendors and customers are shown from D365 — the status is edited in D365 only, never in a separate list.">بوابة SharePoint واحدة: دليل الشركة والسياسات، العلاقات بين الإدارات، Orientation للموظف الجديد، نماذج وإجراءات كل إدارة، والأسئلة المتكررة. والموردون والعملاء المعتمدون والمحظورون يظهروا من D365 — والحالة تتعدل في D365 فقط، مش في قائمة منفصلة.</span></div>
-<div class="layer"><b data-en="3 · Nothing gets lost">٣ · مفيش حاجة بتضيع</b><span data-en="A dashboard for overdue requests and a full record: who requested, who approved, and when. A clear authority matrix — who approves what, up to which limit, and who substitutes — plus an owner for every flow and every knowledge section, reviewed on a schedule.">لوحة متابعة للطلبات المتأخرة وسجل كامل: مين طلب، مين اعتمد، وإمتى. ومصفوفة صلاحيات واضحة: مين يعتمد إيه ولحد كام ومين البديل، ومالك لكل Flow ولكل قسم في بنك المعلومات يراجعه دوريًا.</span></div>
-</div>
-<style>
-.arch{margin-top:22px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:20px}
-.arch h3{margin-bottom:14px}
-.flowline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
-.fbox{border:2px solid var(--blue);border-radius:12px;padding:12px;text-align:center;background:var(--tint)}
-.fbox.red{border-color:var(--red);background:var(--redtint)}
-.fbox b{display:block;font-family:Alexandria,Tahoma,sans-serif}
-.fbox span{font-size:14px;color:var(--soft)}
-.farrow{display:grid;place-items:center;font-size:24px;color:var(--blue);font-weight:700}
-[dir=ltr] .farrow{transform:scaleX(-1)}
-.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.sbox{border:1.5px dashed var(--line);border-radius:12px;padding:12px;text-align:center}
-.sbox b{display:block}
-.sbox span{font-size:14px;color:var(--soft)}
-@media(max-width:820px){.flowline{grid-template-columns:minmax(0,1fr)}.farrow{transform:rotate(-90deg)}[dir=ltr] .farrow{transform:rotate(90deg)}.sources{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="arch"><h3 data-en="How it flows, step by step">المنظومة ماشية إزاي، خطوة بخطوة</h3>
-<div class="flowline">
-<div class="fbox"><b data-en="1 · Request">١ · الطلب</b><span data-en="HR or the employee fills in one form (Forms)">HR أو الموظف يملا فورم واحد (Forms)</span></div><div class="farrow">←</div>
-<div class="fbox"><b data-en="2 · Routing and approval">٢ · التوزيع والاعتماد</b><span data-en="Power Automate routes it; Approvals decides in Teams">Power Automate يوزع، وApprovals يعتمد في Teams</span></div><div class="farrow">←</div>
-<div class="fbox red"><b data-en="3 · Department tasks">٣ · مهام الإدارات</b><span data-en="IT, Procurement, Admin, Payroll and the manager — each with an owner and deadline">IT والمشتريات والإدارية والرواتب والمدير — كل مهمة بمسؤول وموعد</span></div><div class="farrow">←</div>
-<div class="fbox"><b data-en="4 · Record and follow-up">٤ · التسجيل والمتابعة</b><span data-en="Lists record every step; a dashboard shows what is late">Lists تسجل كل خطوة، ولوحة متابعة تبين المتأخر</span></div>
-</div>
-<div class="sources">
-<div class="sbox"><b>Dynamics 365</b><span data-en="The company system of record: employees, vendors, customers, purchasing, payroll">نظام الشركة الرسمي: الموظفون والموردون والعملاء والمشتريات والرواتب</span></div>
-<div class="sbox"><b>SharePoint</b><span data-en="The internal website: manual, policies, new-hire guide, department pages">الموقع الداخلي: الدليل والسياسات ودليل الموظف الجديد وصفحات الإدارات</span></div>
-<div class="sbox"><b>Entra ID</b><span data-en="One login and permissions: who can see what">دخول واحد وصلاحيات: مين يقدر يشوف إيه</span></div>
-</div></div>
-<ul class="rules">
-<li data-en="Start with the new-hire process as the pilot: it touches every department, and its success convinces management to continue.">البداية بعملية التعيين كنموذج أول، لأنها بتمس كل الإدارات ونجاحها بيقنع الإدارة تكمل.</li>
-<li data-en="Employee exit is in scope from day one, not only hiring: closing accounts and access is the bigger security risk.">إنهاء خدمة الموظف داخل النطاق من الأول، مش التعيين بس، لأن إغلاق الحسابات والصلاحيات أخطر أمنيًا.</li>
-<li data-en="A direct Power Automate connection to D365 usually needs a Premium licence: budget for it up front, or start with a scheduled export.">ربط Power Automate بـD365 مباشرة غالبًا محتاج ترخيص Premium، فيتحسب من الأول أو نبدأ بتصدير مجدول مؤقتًا.</li>
-<li data-en="Permissions are set before any smart assistant reads the files, because it answers within each employee's own access.">الصلاحيات تتظبط قبل ما المساعد الذكي يقرأ الملفات، لأنه بيجاوب حسب صلاحيات كل موظف.</li>
-</ul>
-</div></section>
-<section class="stage" id="stage" tabindex="-1" aria-label="العرض">
-<div class="view" id="view"><div class="world" id="world"></div><div id="scenes"></div></div>
-<div class="notes" id="notes" hidden></div>
-<div class="bar"><button id="prev" type="button"></button><button class="go" id="next" type="button"></button><button id="home" type="button"></button><div class="dots sp" id="dots" aria-hidden="true"></div><button id="nt" type="button" aria-pressed="false"></button><button id="fs" type="button"></button></div>
-</section>
-<style>
-.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}
-.tools{display:flex;gap:10px;flex-wrap:wrap}.tools input{width:220px;flex:1}
-.map{position:relative;display:grid;grid-template-columns:1fr 170px 1fr;gap:0 54px;align-items:center}
-.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;direction:ltr}
-.map path{fill:none;stroke:var(--line);stroke-width:2}.map path.b{stroke:var(--blue);stroke-width:3}
-.root{position:relative;background:var(--red);color:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;text-align:center;font:700 21px/1.45 Alexandria,Tahoma,sans-serif;padding:14px}
-:root[data-theme=dark] .root{background:#b3202b}
-.side{display:grid;gap:22px;position:relative}
-.br{display:flex;align-items:center;gap:44px}.side.r .br{flex-direction:row-reverse}
-.bb{position:relative;flex:none;width:158px;min-height:60px;border:0;border-radius:10px;background:var(--field);color:#fff;font:600 16px/1.4 Alexandria,Tahoma,sans-serif;padding:9px 12px}
-.bb small{display:block;font:400 13px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;opacity:.9}
-.lv{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1}
-.lv button{position:relative;width:100%;min-height:44px;text-align:start;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:7px 12px;line-height:1.4;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.lv button:hover{border-color:var(--blue);background:var(--tint)}
-.lv button span{flex:1}.lv i{font-style:normal;font-size:13px;color:var(--soft);flex:none}.lv i.lic{color:var(--red);font-weight:600}
-.lv .hit{background:var(--tint);border-color:var(--red)}.dim{opacity:.35}
-@media(max-width:1020px){
-.map{display:flex;flex-direction:column;align-items:stretch;gap:0}.root{order:-1;border-radius:12px;aspect-ratio:auto;padding:14px;width:min(100%,340px);font-size:19px}.root br{display:none}
-.side{gap:14px;margin-top:14px;padding-inline-start:34px}
-.br,.side.r .br{display:block}.bb{width:100%;text-align:start;min-height:52px}.bb small{display:inline;margin-inline-start:8px}
-.lv{margin-top:8px;padding-inline-start:30px}}
-.sheet{position:fixed;z-index:9;bottom:0;left:0;right:0;margin:auto;max-width:760px;max-height:74vh;overflow:auto;background:var(--bg);border:1.5px solid var(--blue);border-bottom:0;border-radius:16px 16px 0 0;padding:20px clamp(16px,3vw,30px) 26px;box-shadow:0 -10px 50px #0005}
-.sheet header{display:flex;justify-content:space-between;gap:14px;align-items:start}.sheet ol{margin:10px 0 0;padding-inline-start:22px}.sheet li{margin:5px 0}
-.sheet h3{font-size:21px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px;background:var(--tint);border-radius:10px;padding:14px}
-.facts b{display:block;font-size:14px;color:var(--blue)}.nav{display:flex;gap:10px;margin-top:18px}
-</style>
-<section class="band" id="map-sec"><div class="in">
-<div class="top"><div><h2 data-en="Every item, and how to build it">كل البنود وخطوات تنفيذها</h2><p class="soft" data-en="Select any item to see how to build it with the Microsoft 365 and D365 tools you have.">اضغط على أي بند تشوف إزاي يتنفّذ بأدوات Microsoft 365 وD365 اللي عندكم.</p></div>
-<div class="tools"><input id="q" type="search" placeholder="ابحث: إجازة، مورد، لابتوب" aria-label="بحث في الخريطة"><button class="btn" id="all" type="button">افتح الكل</button></div></div>
-<div class="map" id="map"><svg aria-hidden="true"></svg>
-<div class="side r" id="sr"></div><div class="root" id="root" data-en="Company<br> portal">بوابة<br> الشركة</div><div class="side l" id="sl"></div></div>
-<p class="note" id="mapnote" role="status">«ترخيص» يعني البند ممكن يحتاج ترخيص أو تكلفة استخدام إضافية. الباقي يشتغل بالأدوات القياسية في Microsoft 365 أو من داخل D365.</p>
-</div></section>
-<div class="sheet" id="sheet" role="dialog" aria-labelledby="st" hidden></div>
+<section class="stage" id="stage" tabindex="-1"><div class="view" id="view"><div class="world" id="world"></div><div id="scenes"></div></div>
+<div class="bar"><button id="prev" type="button"></button><button class="go" id="next" type="button"></button><span class="cnt" id="cnt" role="status"></span><button id="home" type="button"></button><button id="fs" type="button"></button></div></section>
 
 <style>
-.blue{background:var(--field);color:#fff}.blue p{color:#dcebf9}
-.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;margin-top:26px;align-items:start}
-.form{background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden}.form>div{padding:20px}
-.form .cap{background:var(--red);color:#fff;padding:16px 20px;font:700 19px/1.4 Alexandria,Tahoma,sans-serif}:root[data-theme=dark] .form .cap{background:#a81c27}
-.form label{display:block;font-weight:600;margin-bottom:12px}.form label>input,.form label>select{margin-top:4px;font-weight:400}
-fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;padding:0}
-.ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
-.form .ck label{display:flex;gap:9px;align-items:center;min-height:44px;font-weight:400;margin:0}.ck input,.task input{width:21px;height:21px;accent-color:#0b4f8a;flex:none;margin:0}
-.res{display:grid;gap:12px}.prog{height:14px;border-radius:7px;background:#ffffff30;overflow:hidden}.prog i{display:block;height:100%;background:#fff;transition:width .3s}
-.dep{background:var(--bg);color:var(--ink);border-radius:12px;padding:14px 18px;animation:in .35s both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
-.dep header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.dep header span{font-size:14px;color:var(--soft)}
-.task{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0}.task span{flex:1}.task time{font-size:14px;color:var(--soft);flex:none}.task:has(:checked) span{text-decoration:line-through;color:var(--soft)}
-@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}}
+.try{background:#eaf2fa}.tg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:26px;align-items:start}.ck{display:grid;gap:10px}.ck label{display:flex;align-items:center;gap:14px;min-height:56px;background:#fff;border:2px solid #c6d7e8;border-radius:12px;padding:8px 18px;cursor:pointer}.ck label:has(:checked){border-color:#0b4f8a}.ck input{width:24px;height:24px;accent-color:#0b4f8a;flex:none;margin:0}
+.out{display:grid;gap:10px}.out div{background:#0b4f8a;color:#fff;border-radius:12px;padding:12px 20px}.out b{display:block;font-size:18px}
+.st{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.st b{display:block;font-size:22px;color:#c1121f}
+.foot{background:#083b68;color:#fff}.foot .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}.foot p{max-width:56ch}.foot a{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border-radius:9px;background:#fff;color:#083b68;font-weight:600;text-decoration:none}
+@media(max-width:820px){.tg,.st{grid-template-columns:minmax(0,1fr);gap:20px}}
 </style>
-<section class="band blue" id="onboarding"><div class="in">
-<h2 data-en="Try it: HR fills in one form, and every department gets its tasks">جرّب: HR يملا فورم واحد، وكل إدارة توصلها مهامها</h2>
-<p data-en="Change the details and select Send. This simulates the final result with sample data and sends nothing to anyone.">غيّر البيانات واضغط إرسال. دي محاكاة للشكل النهائي ببيانات تجريبية، ومش بتبعت حاجة لحد.</p>
-<div class="sim"><form class="form" id="f"><div class="cap" data-en="New hire form">نموذج موظف جديد</div><div>
-<label><span data-en="Employee name">اسم الموظف</span><input id="nm" value="أحمد سالم" maxlength="60" autocomplete="off"></label>
-<label><span data-en="Job">الوظيفة</span><input id="job" value="محاسب" maxlength="60" autocomplete="off"></label>
-<label><span data-en="Company">الشركة</span><select id="co"><option data-en="Company A">شركة أ</option><option data-en="Company B">شركة ب</option><option data-en="Company C">شركة ج</option><option data-en="Company D">شركة د</option><option data-en="Company E">شركة ه</option><option data-en="Company F">شركة و</option><option data-en="Company G">شركة ز</option></select></label>
-<label><span data-en="Start date">تاريخ المباشرة</span><input id="dt" type="date"></label>
-<fieldset><legend data-en="What do they need?">محتاج إيه؟</legend><div class="ck" id="needs"></div></fieldset>
-<button class="btn main" type="submit" data-en="Send">إرسال</button></div></form>
-<div class="res" id="res" aria-live="polite"></div></div>
-</div></section>
+<section class="band try"><div class="in"><h2 data-en="Try it: Sara is a new employee. What does she need?">جرّب بنفسك: سارة موظفة جديدة، ماذا تحتاج؟</h2><p class="lead" data-en="Tick what she needs, and see who gets a task. This is only an example; nothing is sent.">اختر ما تحتاجه، وشاهد من تصله المهمة. هذا مثال للتوضيح فقط، ولا يُرسل شيء لأحد.</p>
+<div class="tg"><div class="ck" id="ck"></div><div class="out" id="out" aria-live="polite"></div></div></div></section>
+<section class="band"><div class="in"><h2 data-en="How can any company start?">كيف تبدأ أي شركة؟</h2><ol class="st">
+<li><b data-en="Pick one request">اختر طلباً واحداً</b><span data-en="Choose one that repeats often, such as leave or a new employee.">طلب يتكرر كثيراً، مثل الإجازة أو استقبال موظف جديد.</span></li>
+<li><b data-en="Test it with a small team">جرّبه مع فريق صغير</b><span data-en="Learn from their comments and fix what was unclear.">استفد من ملاحظاتهم، وصحح ما لم يكن واضحاً.</span></li>
+<li><b data-en="Then expand">ثم توسّع</b><span data-en="Add another request, then another department.">أضف طلباً آخر، ثم إدارة أخرى.</span></li></ol></div></section>
+<section class="band foot"><div class="in"><p data-en="Do you work in IT? The detailed version covers build steps, licences and a schedule.">هل تعمل في تقنية المعلومات؟ النسخة التفصيلية فيها خطوات التنفيذ والتراخيص والجدول الزمني.</p><a id="full" href="full.html" data-en="Open the detailed version">افتح النسخة التفصيلية</a></div></section>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:30px;margin-top:24px;align-items:start}
-.pick{display:grid;gap:8px}.pick button{min-height:48px;text-align:start;border:1.5px solid var(--line);border-radius:8px;background:none;padding:8px 14px}.pick [aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field);font-weight:600}
-.path{list-style:none;margin:0;padding:0}.path li{position:relative;padding:0 0 22px;padding-inline-start:46px}.path li::before{content:"";position:absolute;inset-inline-start:9px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--blue)}
-.path li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:16px;top:26px;bottom:-4px;width:3px;background:var(--line)}.path li:last-child::before{background:var(--red)}.path b{display:block;font-size:18px}
-.why{background:var(--tint);border-radius:10px;padding:14px 18px;margin:0;max-width:none}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:1fr 1fr}}
-</style>
-<section class="band" id="approvals"><div class="in">
-<h2 data-en="Every approval has a form, a path and one place of record">كل موافقة ليها فورم ومسار ومكان حفظ واحد</h2><p class="soft" data-en="Choose a request type. These are suggested paths, to be adjusted to your authority matrix.">اختار نوع الطلب. المسارات مقترحة، وتتعدّل حسب لائحة الصلاحيات عندكم.</p>
-<div class="two"><div class="pick" id="pick"></div><div><ol class="path" id="path"></ol><p class="why" id="why"></p></div></div>
-</div></section>
-
-<style>
-.site{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:24px;background:var(--bg)}
-.hero{background:var(--field);color:#fff;padding:20px clamp(16px,3vw,32px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:end}.hero h3{font-size:24px;padding-bottom:26px}.hero svg{width:100%;display:block}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.tiles div{background:var(--bg);padding:14px 18px}.tiles b{display:block;font-family:Alexandria,Tahoma,sans-serif}.tiles span{font-size:14px;color:var(--soft)}
-.ven{padding:20px clamp(16px,3vw,32px) 26px}.vh{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.vh input{max-width:320px}
-.vr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,2.4fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
-.pill{justify-self:start;padding:2px 12px;border-radius:20px;background:var(--tint);color:var(--blue);font-weight:600;font-size:14px}.pill.x{background:var(--redtint);color:var(--red)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;gap:0}.hero h3{padding-bottom:6px}.hero svg{max-width:300px;margin:auto}.tiles{grid-template-columns:1fr 1fr}.vr{grid-template-columns:minmax(0,1fr) auto}.vr>:last-child{grid-column:1/-1;font-size:14px}}
-</style>
-<section class="band" id="hub" style="padding-top:0"><div class="in">
-<h2 data-en="Knowledge hub: employees ask the portal before asking a colleague">بنك المعلومات: الموظف يسأل البوابة قبل ما يسأل زميله</h2><p class="soft" data-en="A concept for the SharePoint home page. Try searching vendor and customer status; all names are samples.">تصوّر لصفحة SharePoint الرئيسية. جرّب البحث في حالة الموردين والعملاء؛ الأسماء كلها تجريبية.</p>
-<div class="site"><div class="hero"><h3 data-en="Welcome to the company portal">أهلاً بيك في بوابة الشركة</h3>
-<svg viewBox="0 0 340 130" role="img" aria-label="رسم لمكتب استقبال وأرفف ملفات"><path d="M20 130V30h130v100z" fill="#083a66"/><path d="M30 40h110v24H30zM30 72h110v24H30zM30 104h110v26H30z" fill="#0f62a8"/><path d="M36 44h9v20h-9zM48 47h7v17h-7zM58 42h11v22H58zM90 46h8v18h-8zM101 43h10v21h-10zM40 76h12v20H40zM55 79h8v17h-8zM100 75h9v21h-9zM112 78h12v18h-12zM60 108h9v22h-9zM72 106h12v24H72z" fill="#fff"/><path d="M72 45h9v19h-9zM82 77h9v19h-9zM104 108h10v22h-10z" fill="#ff6b74"/><path d="M190 84h140v46H190z" fill="#fff"/><path d="M190 84h140v8H190z" fill="#cfe2f4"/><path d="M212 48h54v32h-54z" fill="#10131a"/><path d="M216 52h46v24h-46z" fill="#7fbcf2"/><path d="M234 80h10v4h-10z" fill="#10131a"/><circle cx="296" cy="42" r="13" fill="#f3c9a5"/><path d="M283 40c0-20 27-20 26 0-8-7-17-7-26 0z" fill="#10131a"/><path d="M274 84c0-34 44-34 44 0z" fill="#c1121f"/></svg></div>
-<div class="tiles" id="tiles"></div>
-<div class="ven"><div class="vh"><h3 data-en="Can I deal with them?">هل أقدر أتعامل معاه؟</h3><input id="vq" type="search" placeholder="اكتب اسم مورد أو عميل" aria-label="بحث الموردين والعملاء"></div><div id="vl"></div></div></div>
-</div></section>
-
-<style>
-.gan{margin-top:24px;display:grid;gap:14px}.gr{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:18px;align-items:center}.gr p{margin:0;font-size:15px}.trk{background:#ffffff1c;border-radius:8px;height:50px}.trk i{display:flex;align-items:center;justify-content:center;height:100%;background:#fff;color:#0b4f8a;border-radius:8px;font-style:normal;font-weight:600;white-space:nowrap;font-size:14px}
-.licg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:20px}.licg ul{margin:8px 0 0;padding-inline-start:20px}.licg li{margin:8px 0}.licg h3{color:var(--blue)}.licg div+div h3{color:var(--red)}
-a{color:var(--blue)}
-@media(max-width:700px){.gr,.licg{grid-template-columns:minmax(0,1fr)}.gr{gap:6px}.trk{height:40px}}
-</style>
-<section class="band blue" id="plan"><div class="in"><h2 data-en="Start with new hires, and complete the system in about 12 weeks">ابدأ بالتعيين، وكمّل المنظومة في حوالي 12 أسبوع</h2><p data-en="An estimated schedule. Each phase is delivered and works on its own, and the knowledge hub runs alongside approvals.">جدول تقديري. كل مرحلة تتسلّم وتشتغل لوحدها، وبنك المعلومات يمشي بالتوازي مع الموافقات.</p><div class="gan" id="gan"></div></div></section>
-<section class="band" id="licence"><div class="in"><h2 data-en="What works at no extra cost?">إيه اللي يشتغل من غير تكلفة إضافية؟</h2>
-<div class="licg"><div><h3 data-en="With the standard tools">بالأدوات القياسية</h3><ul><li data-en="Forms, Lists, SharePoint, Teams and Outlook, connected through Power Automate.">Forms وLists وSharePoint وTeams وOutlook مربوطين ببعض عن طريق Power Automate.</li><li data-en="Approvals: a standard connector, and an Office 365 licence is enough to create the flow.">الموافقات (Approvals): الموصّل قياسي، ورخصة Office 365 كافية لإنشاء الفلو.</li><li data-en="D365’s own approvals, such as purchase requisitions and orders, through the system workflow.">موافقات D365 الداخلية، زي طلبات وأوامر الشراء، من workflow النظام نفسه.</li><li data-en="The limit on a Microsoft 365 licence is 6,000 actions per user per day, counted against the owner of an automated flow.">الحد لكل مستخدم على رخصة Microsoft 365 هو 6,000 action في اليوم، وبيتحسب على صاحب الفلو الأوتوماتيك.</li></ul></div>
-<div><h3 data-en="Check the licence first">راجع الترخيص الأول</h3><ul><li data-en="Connecting Power Automate directly to D365 F&amp;O uses a Premium connector. It needs Power Automate Premium or a Process licence for the flow; approvers do not need Premium.">ربط Power Automate بـ D365 F&amp;O مباشرة: موصّل Premium. يحتاج Power Automate Premium أو رخصة Process للفلو، والموافقين نفسهم مش محتاجين Premium.</li><li data-en="The assistant on SharePoint files needs a Copilot licence or pay-as-you-go billing.">المساعد الذكي على ملفات SharePoint: رخصة Copilot أو دفع حسب الاستخدام.</li><li data-en="To start without it, export the vendor list from D365 to a file or list once a week.">بديل للبداية: تصدير قائمة الموردين من D365 لملف أو List مرة كل أسبوع.</li></ul></div></div>
-<p class="note" data-en="Sources from Microsoft Learn: <a href=&quot;https://learn.microsoft.com/power-automate/get-started-approvals&quot;>approvals</a>, <a href=&quot;https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs&quot;>Power Automate licensing</a>, <a href=&quot;https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/business-events/business-events-flow&quot;>D365 events</a>, <a href=&quot;https://learn.microsoft.com/dynamics365/supply-chain/procurement/set-up-vendor-accounts&quot;>vendor holds</a>, <a href=&quot;https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint&quot;>SharePoint agents</a>. Confirm your actual licences in the admin center.">المصادر من Microsoft Learn: <a href="https://learn.microsoft.com/power-automate/get-started-approvals">الموافقات</a>، <a href="https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs">تراخيص Power Automate</a>، <a href="https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/business-events/business-events-flow">أحداث D365</a>، <a href="https://learn.microsoft.com/dynamics365/supply-chain/procurement/set-up-vendor-accounts">إيقاف الموردين</a>، <a href="https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint">مساعد SharePoint</a>. التراخيص الفعلية عندكم محتاجة مراجعة من مركز الإدارة.</p>
-</div></section>
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// [العنوان, ترخيص؟, الفكرة, خطوات التنفيذ, الأدوات, المسؤول]
-const M=[
-['تعيين موظف جديد',[
-['فورم الموظف الجديد',0,'HR يملا فورم واحد، ومنه يتولد طلب لكل إدارة تلقائياً.',['اعمل List اسمها «الموظفين الجدد» فيها الاسم والوظيفة والشركة والمدير وتاريخ المباشرة.','اعمل الفورم، وخلّي الفلو يحفظ كل رد كسطر في الـ List.','الفلو يقرا الاحتياجات المختارة ويعمل مهمة لكل إدارة معنية بس.','الراتب والبطاقة المدنية ما يدخلوش الفورم العام؛ مكانهم ملف HR المقفول.'],'Forms, Lists, Power Automate','الموارد البشرية'],
-['مهام IT',0,'إيميل، جهاز، وصلاحيات D365 جاهزة قبل أول يوم.',['مهمة منفصلة لكل بند: حساب، رخصة، جهاز، طابعة، صلاحيات.','صلاحيات D365 تتحدد بدور الوظيفة، والمدير يوافق عليها.','لما IT يقفل المهمة، HR والمدير يوصلهم إشعار.'],'Planner أو Lists, Teams','IT'],
-['مهام المشتريات والإدارية',0,'المكتب والعربية والزي وبطاقة الدخول.',['لو الجهاز موجود في المخزن تتسجل عهدة؛ لو مش موجود يطلع طلب شراء.','طلب الشراء نفسه يتعمل في D365 علشان الميزانية والمخزون.','استلام العهدة بموافقة إلكترونية من الموظف.'],'Power Automate, D365','المشتريات والإدارية'],
-['الرواتب والماليات',0,'ملف الموظف في D365 Payroll وبيانات التحويل.',['الفلو يبعت تنبيه للرواتب فيه لينك السطر، من غير بيانات حساسة.','موظف الرواتب يسجل الموظف في D365 ويكتب رقمه في الـ List.','رقم الموظف ده يبقى المفتاح اللي يربط كل الأنظمة.'],'D365 Payroll, Outlook','الرواتب'],
-['نهاية الخدمة',0,'نفس الفكرة بالعكس: قفل حسابات واسترجاع عهد.',['HR يسجل آخر يوم عمل.','مهام فورية: قفل الحساب، إلغاء صلاحيات D365، استرجاع العهد.','التسوية النهائية ما تتقفلش قبل ما كل الإدارات تخلّص.'],'Lists, Approvals','HR وIT']]],
-['الموافقات',[
-['الإجازات',0,'الموظف يطلب، والمدير يوافق من Teams أو الإيميل.',['المدير المباشر يتقري من بيانات المستخدم في Microsoft 365، فلازم خانة Manager تكون مظبوطة.','بعد الموافقة HR يسجلها في D365 Payroll.','نسخة في تقويم القسم.'],'Forms أو Lists, Approvals','HR'],
-['طلبات الشراء',0,'دي تفضل جوه D365 وما تتعملش بره.',['استخدم workflow طلبات الشراء في D365 بحدود المبالغ.','البوابة فيها لينك مباشر وشرح مختصر بس.','كده الميزانية والمورد والاستلام في مكان واحد من غير إدخال مزدوج.'],'D365 workflow','المشتريات'],
-['السلف والمصروفات',0,'طلب بمرفقات، وموافقة مدير ثم مالية.',['موافقة متسلسلة: المدير، ثم المالية.','رفع الفواتير في مكتبة SharePoint مرتبطة برقم الطلب.','القيد المحاسبي يتعمل في D365 بعد الموافقة.'],'Lists, Approvals, D365','المالية'],
-['صلاحيات الأنظمة',0,'مين طلب إيه، ومين وافق، وإمتى.',['الطلب يحدد النظام والدور والمدة.','يوافق المدير، ثم مالك النظام.','السجل ده هو دليل المراجعة لما المدقق يسأل.'],'Forms, Approvals','IT'],
-['العهد والأجهزة',0,'سجل واحد لكل جهاز وعند مين.',['List للأجهزة: السيريال، الشركة، المستلم، التاريخ.','تسليم واسترجاع بموافقة الموظف.','لو الجهاز أصل ثابت، اكتب رقم الأصل من D365.'],'Lists, Approvals','IT والمالية']]],
-['بنك المعلومات',[
-['دليل الشركة والعلاقات',0,'مين إحنا، وشركات المجموعة، ومين تبع مين.',['صفحة لكل شركة: نشاطها، مديرها، كودها في D365.','الهيكل التنظيمي من بيانات Microsoft 365 علشان يتحدث لوحده.','خريطة توضح أي شركة بتخدم أو بتبيع للتانية.'],'SharePoint','الإدارة وHR'],
-['صفحة لكل إدارة',0,'نفس القالب لكل الإدارات، فالموظف ما يضيعش.',['أربع خانات ثابتة: بنعمل إيه، إزاي تطلب مننا، النماذج، مين تكلم.','كل إدارة ليها محرر واحد مسؤول.','ابدأ بـ HR وIT والمشتريات والمالية.'],'SharePoint','مدير كل إدارة'],
-['السياسات والإجراءات',0,'نسخة معتمدة واحدة من كل سياسة.',['مكتبة فيها رقم الإصدار والمالك وتاريخ المراجعة.','النشر بعد موافقة مدير الإدارة.','تنبيه للمالك قبل تاريخ المراجعة بشهر.'],'SharePoint, Approvals','الجودة أو HR'],
-['مكتبة النماذج',0,'كل الفورمات في صفحة واحدة مقسمة بالاحتياج.',['التقسيم بسؤال الموظف: «عايز إجازة»، «عندي مشكلة في الجهاز».','اقفل النسخ القديمة من Word وExcel.','ضيف الصفحة كـ tab في Teams.'],'SharePoint, Teams','HR وIT'],
-['مساعد يجاوب الأسئلة',1,'الموظف يسأل بالعربي والرد ييجي من ملفات الشركة.',['ابدأ بيه بعد ما المحتوى ينضف، لأنه بيجاوب من الموجود بس.','يحترم صلاحيات الملفات، فراجع الصلاحيات الأول.','محتاج رخصة Copilot أو دفع حسب الاستخدام.'],'SharePoint agents','IT']]],
-['الموردين والعملاء',[
-['الموردين المعتمدين',0,'قائمة يبص فيها أي موظف قبل ما يطلب سعر.',['المصدر الوحيد هو D365؛ البوابة تعرض بس.','اعرض: الاسم، النشاط، الشركة، الحالة.','البداية بتصدير أسبوعي، وبعدها ربط مباشر.'],'D365, Lists','المشتريات'],
-['الموردين الموقوفين',0,'الإيقاف يتم في D365 فيمنع المعاملة فعلاً، مش مجرد قائمة.',['استخدم Vendor hold في D365: إيقاف فواتير أو دفع أو طلبات أو أوامر شراء أو الكل.','اكتب السبب وتاريخ انتهاء الإيقاف لو فيه.','السبب يظهر للمشتريات والمالية بس؛ باقي الموظفين يشوفوا الحالة.'],'D365','المشتريات والمالية'],
-['العملاء الموقوفين',0,'المبيعات تعرف قبل ما توعد العميل.',['الإيقاف وحد الائتمان على بطاقة العميل في D365.','البوابة تعرض الحالة لفريق المبيعات بس.','فك الإيقاف بطلب وموافقة من المالية.'],'D365, Approvals','المالية'],
-['طلب مورد جديد',0,'فورم بالمستندات، ثم مراجعة، ثم فتح في D365.',['المطلوب: السجل التجاري، بيانات التواصل، النشاط.','بيانات البنك تتأكد بمكالمة على رقم معروف قبل الإدخال.','موافقة المشتريات ثم المالية، وبعدها يتفتح المورد.'],'Forms, Approvals, D365','المشتريات'],
-['تحديث لحظي من D365',1,'لما مورد يتوقف، القائمة تتحدث في وقتها.',['موصّل D365 F&O في Power Automate نوعه Premium.','بديل ندرسه: عرض القائمة في بوابة التقارير لو متصلة بنفس البيانات.','ما تبدأش بيه؛ التصدير الأسبوعي كفاية للإطلاق.'],'Power Automate Premium','IT']]],
-['رحلة الموظف',[
-['قبل أول يوم',0,'رسالة ترحيب وكل حاجة جاهزة.',['إيميل فيه العنوان، الميعاد، ومين هيستقبله.','HR يشوف نسبة الجاهزية من لوحة واحدة.'],'Outlook, Lists','HR'],
-['أول يوم',0,'جولة وجهاز وحساب ودليل الشركة.',['صفحة «ابدأ من هنا» على البوابة.','استلام العهدة بموافقة إلكترونية.','تعريف بالمدير والزميل المرافق.'],'SharePoint, Approvals','HR والمدير'],
-['أول أسبوع',0,'السياسات والأنظمة الأساسية.',['قراءة السياسات المهمة وتأكيد الاطلاع بفورم.','فيديوهات قصيرة لـ D365 حسب الوظيفة.','اختبار بسيط من خمس أسئلة.'],'Forms, Stream','المدير وIT'],
-['أول شهر',0,'متابعة ورأي الموظف.',['فورم رأي يتبعت لوحده بعد 30 يوم من المباشرة.','مراجعة قصيرة مع المدير.','الأسئلة المتكررة تتحول لصفحة في بنك المعلومات.'],'Forms, Power Automate','HR']]],
-['التشغيل والحوكمة',[
-['مالك الفلوهات',0,'المنظومة ما تقفش لو موظف ساب الشركة.',['الفلوهات والفورمات ملك حساب أو مجموعة خدمة، مش حساب شخصي.','مالك تاني لكل فلو.','رخصة واحدة على حساب مشترك لفلو Premium يستخدمه ناس كتير مش مطابقة للترخيص.'],'Power Automate','IT'],
-['التذكير والتصعيد',0,'مفيش طلب ينام على مكتب حد.',['تذكير بعد يومين، وتصعيد للمدير الأعلى بعد أربعة.','تشغيلة الفلو أقصاها 30 يوم، فالطلب الطويل يتقسم على فلوين.','بديل محدد لكل موافق وقت الإجازة.'],'Power Automate','IT'],
-['الصلاحيات والسرية',0,'كل واحد يشوف اللي يخصه.',['مجموعات حسب الإدارة والشركة، مش أسماء أفراد.','مواقع HR والمالية منفصلة عن البوابة العامة.','مراجعة الصلاحيات كل 3 شهور.'],'SharePoint, Entra ID','IT'],
-['لوحة المتابعة',0,'كام طلب مفتوح، ومتأخر عند مين.',['Power BI على الـ Lists مباشرة.','مؤشرات: وقت الموافقة، المتأخر، نسبة جاهزية الموظف الجديد.','المشاركة مع المديرين تحتاج رخصة Power BI مناسبة.'],'Power BI','IT']]]
-];
-const need=[['laptop','لابتوب',1],['mail','إيميل وTeams',1],['d365','صلاحيات D365',1],['desk','مكتب وتليفون',1],['car','سيارة',0],['uni','زي وبطاقة دخول',0]];
-const A=[
-['إجازة',['الموظف يملا الفورم|النوع والتاريخ والبديل','المدير المباشر|يوافق أو يرفض من Teams','الموارد البشرية|تراجع الرصيد','D365 Payroll|تسجيل الإجازة'],'لو الطلب اتأخر يومين، المدير يوصله تذكير.'],
-['سلفة أو مصروف',['الموظف|المبلغ والسبب والفواتير','المدير المباشر|يتأكد من الاحتياج','المالية|تراجع البند والميزانية','D365|القيد والصرف'],'المبالغ الكبيرة يزيد لها موافقة المدير المالي حسب الحد اللي تحددوه.'],
-['شراء',['مقدم الطلب|طلب شراء في D365','المدير|حسب حد المبلغ','المشتريات|عروض الأسعار من الموردين المعتمدين','D365|أمر الشراء والاستلام'],'الطلب كله جوه D365، والبوابة لينك بس، علشان ما يحصلش إدخال مزدوج.'],
-['صلاحية نظام',['الموظف|النظام والدور والمدة','المدير|يأكد إن الشغل محتاجها','مالك النظام|يراجع تعارض الصلاحيات','IT|يفعّل ويقفل الطلب'],'الصلاحية المؤقتة ليها تاريخ انتهاء وتنبيه لـ IT.'],
-['مورد جديد',['مقدم الطلب|المستندات والنشاط','المشتريات|التأهيل والمقارنة','المالية|تأكيد بيانات البنك بمكالمة','D365|فتح المورد وظهوره في القائمة'],'اللي طلب المورد ما يكونش هو اللي يوافق عليه.'],
-['نشر سياسة',['الإدارة المالكة|ترفع المسودة','مدير الإدارة|يراجع','الإدارة العليا|تعتمد','SharePoint|نشر وإشعار للموظفين'],'النسخة القديمة تتأرشف لوحدها في سجل الإصدارات.']];
-const V=[['مؤسسة النور للقرطاسية','مورد','معتمد','اطلب عادي من خلال المشتريات'],['شركة الأفق للتوريدات','مورد','موقوف كلياً','ما تطلبش؛ ارجع للمشتريات لبديل'],['الخليج لقطع الغيار','مورد','موقوف الدفع','الأوامر مسموحة، والدفع عند المالية'],['ركن التقنية','مورد','معتمد','مورد أجهزة IT'],['شركة البناء السريع','عميل','موقوف','ما تفتحش أمر بيع قبل موافقة المالية'],['معرض الواحة','عميل','نشط','تعامل عادي']];
-const P=[['التأسيس',0,2,'موقع SharePoint والمجموعات ومراجعة التراخيص'],['التعيين ونهاية الخدمة',2,3,'الفورم والمهام والتذكير، تجربة على شركة واحدة'],['الموافقات',5,3,'الإجازات والسلف والصلاحيات والعهد'],['بنك المعلومات',6,4,'صفحات الإدارات والسياسات وقوائم الموردين'],['التعميم والقياس',10,2,'باقي الشركات والتدريب ولوحة المتابعة']];
-// ===== العرض فوق الخريطة: كل دايرة محطة، والكاميرا بتدخل جواها =====
+const $=i=>document.getElementById(i);let L='ar',step=0,seen=[],full=false,okd='',tok=0,geo=[];
+const en=()=>L==='en',tr=(a,e)=>en()?e:a;
 const ic=p=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-// [اللون, الأيقونة, عربي, إنجليزي, ملاحظة عربي, ملاحظة إنجليزي]
-const N=[
-['r',ic('<path d="M6 24 24 8l18 16M11 21v20h26V21M20 41V29h8v12"/>'),'بوابة الشركة','Company portal','القاعدة الأهم: أي حاجة ليها workflow في D365، زي طلبات الشراء، تفضل هناك. مش هنبني نسخة تانية منها.','The key rule: anything with a D365 workflow, such as purchase requests, stays there. We do not build a second copy.'],
-['p',ic('<path d="M16 17c0-12 17-12 17 0 0 7-9 7-9 14M24 40v.5"/>'),'المشكلة','The problem','اسأل الحضور عن آخر تعيين: كام رسالة اتبعتت لحد ما الموظف بقى جاهز؟ لو عندك أرقام من HR ضيفها هنا.','Ask about the last new hire: how many messages did it take until they were ready? Add real HR figures if you have them.'],
-['w',ic('<circle cx="21" cy="15" r="8"/><path d="M6 41c0-19 30-19 30 0M40 14v12M34 20h12"/>'),'تعيين موظف','New hire','الراتب والبطاقة المدنية مش في الفورم العام؛ مكانهم ملف HR المقفول وD365.','Salary and civil ID are not in the general form; they stay in the restricted HR file and D365.'],
-['b',ic('<path d="M24 5 40 11v12c0 11-7 17-16 20C15 40 8 34 8 23V11zM16 24l6 6 11-12"/>'),'الموافقات','Approvals','المسارات مقترحة ومحتاجة مطابقة مع لائحة الصلاحيات. اضغط «موافقة» قدام الحضور.','The paths are suggestions and must match your authority matrix. Press Approve in front of the audience.'],
-['p',ic('<path d="M7 8h9v32H7zM16 12h9v28h-9zM27 13l9-3 8 28-9 3z"/>'),'بنك المعلومات','Knowledge hub','من غير محرر مسؤول في كل إدارة، المعلومات هتبقى قديمة خلال شهور.','Without a responsible editor in each department, the content goes stale within months.'],
-['w',ic('<path d="M4 12h24v22H4zM28 20h9l7 8v6H28z"/><circle cx="14" cy="36" r="4"/><circle cx="36" cy="36" r="4"/>'),'الموردين والعملاء','Vendors and customers','الأسماء المعروضة تجريبية. الإيقاف الفعلي بيتم في D365.','The names shown are samples. The real hold is set in D365.'],
-['b',ic('<path d="M10 43V6M10 8h26l-7 9 7 9H10"/>'),'رحلة الموظف','Employee journey','الأسئلة اللي بتتكرر في فورم الرأي تتحول لصفحات في بنك المعلومات.','Questions that repeat in the feedback form become pages in the knowledge hub.'],
-['p',ic('<rect x="9" y="21" width="30" height="21" rx="3"/><path d="M15 21v-6c0-13 18-13 18 0v6M24 29v5"/>'),'التشغيل والتراخيص','Operation and licences','التراخيص الفعلية محتاجة مراجعة من مركز الإدارة قبل اعتماد أي ميزانية.','Check your actual licences in the admin center before approving a budget.'],
-['w',ic('<path d="M42 10H26M34 21H16M26 32H8M18 42H6"/>'),'الخطة','The plan','المدد تقديرية، وتتأكد بعد اختيار الشركة التجريبية وفريق العمل.','Durations are estimates, to be confirmed after choosing the pilot company and team.'],
-['r',ic('<path d="M24 5v38M24 10h15l5 5-5 5H24M24 23H9l-5 5 5 5h15"/>'),'القرارات','Decisions','لو اتحدد قرار الشركة التجريبية النهارده، التأسيس يبدأ على طول.','If the pilot company is chosen today, the foundation phase can start right away.']];
-const SEQ=[-1,1,0,2,3,4,5,6,7,8,9,-1];
-const chips=i=>`<div class="ch">${M[i][1].map((l,j)=>`<button type="button" data-l="${i}-${j}">${leaf(i,j)[0]}</button>`).join('')}</div>`;
-const cards=(a,c='')=>a.map((x,i)=>`<div class="k a ${x[2]||c}" style="--i:${i}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
-const pics=['<path d="M8 20h44v30H8zM8 20l22 17 22-17M66 40h44v30H66zM66 40l22 17 22-17" fill="#fff" stroke="#0b4f8a" stroke-width="3"/><circle cx="52" cy="20" r="8" fill="#c1121f"/><circle cx="110" cy="40" r="8" fill="#c1121f"/>','<path d="M20 18h40v54H20z" fill="#7fbcf2" stroke="#0b4f8a" stroke-width="3"/><path d="M40 10h40v54H40z" fill="#d5e7f8" stroke="#0b4f8a" stroke-width="3"/><path d="M60 20h40v54H60z" fill="#fff" stroke="#0b4f8a" stroke-width="3"/><path d="M68 34h24M68 44h24M68 54h14" stroke="#0b4f8a" stroke-width="4"/><circle cx="100" cy="20" r="9" fill="#c1121f"/>','<circle cx="38" cy="28" r="14" fill="#f3c9a5"/><path d="M24 26c0-22 28-22 28 0-8-7-20-7-28 0z" fill="#10131a"/><path d="M10 80c0-46 56-46 56 0z" fill="#c1121f"/><path d="M80 28c0-20 30-20 30 0 0 12-15 11-15 24" fill="none" stroke="#0b4f8a" stroke-width="8"/><circle cx="95" cy="68" r="5" fill="#0b4f8a"/>'];
-let okd=false;
+const I={home:'<path d="M6 24 24 8l18 16M11 21v20h26V21M20 41V29h8v12"/>',q:'<path d="M16 17c0-12 17-12 17 0 0 7-9 7-9 14M24 40v.5"/>',man:'<circle cx="21" cy="15" r="8"/><path d="M6 41c0-19 30-19 30 0M40 14v12M34 20h12"/>',ok:'<circle cx="24" cy="24" r="18"/><path d="m15 25 6 6 12-13"/>',book:'<path d="M24 12c-5-5-12-5-18-3v28c6-2 13-2 18 3 5-5 12-5 18-3V9c-6-2-13-2-18 3zM24 12v28"/>',truck:'<path d="M4 12h24v22H4zM28 20h9l7 8v6H28z"/><circle cx="14" cy="36" r="4"/><circle cx="36" cy="36" r="4"/>',tool:'<path d="M6 8h15v15H6zM27 8h15v15H27zM6 29h15v13H6zM27 29h15v13H27z"/>',form:'<path d="M11 5h26v38H11zM18 15h12M18 23h12M18 31h7"/>',send:'<path d="M43 6 5 21l14 6 6 15zM43 6 19 27"/>',tick:'<path d="m8 25 11 11 21-24" stroke-width="7"/>'};
+const N=[['r','home','بوابة واحدة','One portal'],['p','q','المشكلة','The problem'],['w','man','موظف جديد','New employee'],['b','ok','الموافقات','Approvals'],['p','book','دليل الشركة','Company guide'],['w','truck','الموردون','Suppliers'],['p','tool','الأدوات','The tools']];
+const SEQ=[-1,1,0,2,3,4,5,6,-1];
+const pics=['<path d="M8 20h44v30H8zM8 20l22 17 22-17M66 40h44v30H66zM66 40l22 17 22-17" fill="#fff" stroke="#0b4f8a" stroke-width="3"/><circle cx="52" cy="20" r="8" fill="#c1121f"/><circle cx="110" cy="40" r="8" fill="#c1121f"/>','<circle cx="60" cy="40" r="32" fill="#fff" stroke="#0b4f8a" stroke-width="5"/><path d="M60 20v21l14 9" fill="none" stroke="#c1121f" stroke-width="6" stroke-linecap="round"/>','<circle cx="38" cy="28" r="14" fill="#f3c9a5"/><path d="M24 26c0-22 28-22 28 0-8-7-20-7-28 0z" fill="#10131a"/><path d="M10 80c0-46 56-46 56 0z" fill="#c1121f"/><path d="M80 28c0-20 30-20 30 0 0 12-15 11-15 24" fill="none" stroke="#0b4f8a" stroke-width="8"/><circle cx="95" cy="68" r="5" fill="#0b4f8a"/>'];
+const h=(a,e,sa,se)=>`<h2>${tr(a,e)}</h2>${sa?`<p class="say">${tr(sa,se)}</p>`:''}`;
+const three=a=>a.map((x,i)=>`<div class="k a" style="--i:${i}">${x[0]}<div><b>${x[1]}</b>${x[2]}</div></div>`).join('');
+const tick=`<svg class="tk" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">${I.tick}</svg>`;
 const SC=[
-()=>`<h2>${tr('بوابة واحدة، ولكل أداة دور واحد','One portal, and one role for each tool')}</h2><div class="g g3">${cards([[tr('البوابة','The portal'),tr('اللي الموظف بيشوفه: موقع SharePoint يفتح من Teams، فيه الإدارات والنماذج والسياسات.','What employees see: a SharePoint site that opens in Teams, with departments, forms and policies.')],[tr('المحرّك','The engine'),tr('اللي بينقل الطلب: Forms للاستقبال، Power Automate للتوزيع، Approvals للموافقة، Lists للسجل.','What moves the request: Forms to receive, Power Automate to route, Approvals to decide, Lists to record.')],[tr('المصدر الرسمي','The source of truth'),tr('D365 هو المرجع للموردين والعملاء والمشتريات والرواتب. البوابة تعرض وتوجّه بس.','D365 is the reference for vendors, customers, purchasing and payroll. The portal only shows and directs.'),'d']])}</div>`,
-()=>`<h2>${tr('الموظف بيضيع وقته بين الإدارات قبل ما يوصل للإجابة','Employees lose time between departments before they get an answer')}</h2><div class="g g3">${[[tr('الطلبات ماشية برسائل','Requests travel by message'),tr('التعيين الواحد محتاج IT والمشتريات والرواتب، وكل إدارة بتتبلّغ لوحدها.','One new hire needs IT, Procurement and Payroll, and each is told separately.')],[tr('المعلومة ليها كذا نسخة','Information has many versions'),tr('السياسات والنماذج وقوائم الموردين متفرقة، ومحدش عارف الأحدث.','Policies, forms and vendor lists are scattered, and nobody knows which is latest.')],[tr('الموظف الجديد بيبدأ بأسئلة','New employees start with questions'),tr('مين المسؤول؟ فين النموذج؟ نتعامل مع أنهي مورد؟','Who is responsible? Where is the form? Which vendor do we use?')]].map((x,i)=>`<div class="k pic a" style="--i:${i}"><svg viewBox="0 0 120 80" aria-hidden="true">${pics[i]}</svg><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`,
-()=>`<h2>${tr('فورم واحد من HR يحرّك كل الإدارات في نفس اللحظة','One HR form sets every department in motion at once')}</h2><div class="flow"><div class="k e a" style="--i:0"><b>${tr('نموذج موظف جديد','New hire form')}</b><span>${tr('الاسم والوظيفة والشركة والمدير وتاريخ المباشرة والاحتياجات','Name, job, company, manager, start date and needs')}</span></div><svg viewBox="0 0 70 300" preserveAspectRatio="none" aria-hidden="true"><path d="M70 150H35M35 30V270M35 30H4M35 90H4M35 150H4M35 210H4M35 270H4" fill="none" stroke="#0b4f8a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="rows">${cards([['IT',tr('حساب وجهاز وصلاحيات D365','Account, device and D365 access')],[tr('المشتريات','Procurement'),tr('اللي مش متوفر في المخزن، عن طريق D365','What is not in stock, through D365')],[tr('الإدارية','Admin'),tr('مكتب وتليفون وبطاقة دخول','Desk, phone and access card')],[tr('الرواتب','Payroll'),tr('ملف الموظف في D365 Payroll','Employee record in D365 Payroll')],[tr('المدير','Manager'),tr('زميل مرافق وخطة أول أسبوع','A buddy and a first-week plan')]])}</div></div>${chips(0)}`,
-()=>`<h2>${tr('الموافقة تيجي للمدير، بدل ما الموظف يلف عليها','The approval comes to the manager, not the other way round')}</h2><div class="duo"><div class="card0 a" style="--i:0"><b>${tr('موافقة في Teams','Approval in Teams')}</b><div><p><strong>${tr('طلب إجازة: أحمد سالم','Leave request: Ahmed Salem')}</strong></p><p>${tr('5 أيام، والبديل محدد','5 days, with a named substitute')}</p>${okd?`<p class="ok" role="status">${okd==='n'?tr('اترفض الطلب، والموظف وصله السبب.','Rejected, and the employee was told why.'):tr('تمت الموافقة، والطلب راح لـ HR.','Approved, and the request went to HR.')}</p><div class="yn"><button type="button" data-ok style="background:#fff;color:#0b4f8a">${tr('إعادة التجربة','Try again')}</button></div>`:`<div class="yn"><button type="button" data-ok>${tr('موافقة','Approve')}</button><button type="button" data-ok="n">${tr('رفض','Reject')}</button></div>`}<p class="note" style="color:#4a5262;margin:10px 0 0">${tr('مثال ببيانات تجريبية','Example with sample data')}</p></div></div><div class="g" style="margin-top:0">${cards([[tr('الشراء يفضل في D365','Purchasing stays in D365'),tr('بحدود المبالغ، من غير إدخال مزدوج','With amount limits and no double entry')],[tr('مفيش طلب بيتنسي','No request is forgotten'),tr('تذكير بعد يومين، وتصعيد بعد أربعة','Reminder after two days, escalation after four')]])}</div></div>${chips(1)}`,
-()=>`<h2>${tr('نفس الترتيب في كل إدارة، فمحدش يضيع','The same layout in every department, so nobody gets lost')}</h2><p class="sub">${tr('كل صفحة إدارة بتجاوب على أربع أسئلة:','Every department page answers four questions:')}</p><div class="g g4">${cards([[tr('بنعمل إيه؟','What do we do?'),tr('خدمات الإدارة باختصار','The department’s services in brief')],[tr('تطلب إزاي؟','How do you request?'),tr('لينك مباشر للفورم','A direct link to the form')],[tr('فين المستندات؟','Where are the documents?'),tr('السياسات والنماذج المعتمدة','Approved policies and forms')],[tr('تكلم مين؟','Who do you contact?'),tr('اسم المسؤول عن كل موضوع','The person responsible for each topic')]])}</div>${chips(2)}`,
-()=>`<h2>${tr('الحالة تتغير في D365، وتظهر للموظف في البوابة','The status changes in D365 and shows in the portal')}</h2><div class="duo"><div>${V.slice(0,5).map((o,i)=>[en()?VE[i]:o,o[2].includes('موقوف'),i]).map(([v,x,i])=>`<div class="k vs a" style="--i:${i}"><b>${v[0]}</b><i class="${x?'x':''}">${v[2]}</i></div>`).join('')}<p class="note" style="color:#4a5262">${tr('أسماء تجريبية','Sample names')}</p></div><div class="g" style="margin-top:0">${cards([[tr('إيقاف فعلي','A real hold'),tr('D365 بيمنع الأوامر أو الفواتير أو الدفع، مش مجرد قائمة','D365 stops orders, invoices or payments; it is not just a list'),'d'],[tr('الحالة للكل، والسبب للمختصين','Status for all, reason for a few'),tr('السبب يظهر للمشتريات والمالية بس','Only Procurement and Finance see the reason')]])}</div></div>${chips(3)}`,
-()=>`<h2>${tr('الموظف الجديد عارف خطوته الجاية طول أول شهر','New employees know their next step all through month one')}</h2><div class="g g4">${cards([[tr('قبل أول يوم','Before day one'),tr('رسالة ترحيب، والجهاز والحساب جاهزين','A welcome message; device and account ready')],[tr('أول يوم','Day one'),tr('استلام العهدة وصفحة «ابدأ من هنا»','Receive items and open “Start here”')],[tr('أول أسبوع','First week'),tr('السياسات وتدريب D365 حسب الوظيفة','Policies and D365 training for the job')],[tr('أول شهر','First month'),tr('فورم رأي ومراجعة مع المدير','Feedback form and manager review')]])}</div>${chips(4)}`,
-()=>`<h2>${tr('معظم المنظومة يشتغل بالأدوات القياسية','Most of the system runs on the standard tools')}</h2><div class="g g2">${cards([[tr('نبدأ بيه على طول','Start with this'),tr('الفورمات والقوائم والبوابة، والموافقات من Teams، وموافقات الشراء في D365، وقوائم موردين بتصدير أسبوعي.','Forms, lists and portal; approvals in Teams; purchase approvals in D365; vendor lists by weekly export.'),'d'],[tr('نراجع ترخيصه الأول','Check the licence first'),tr('الربط المباشر بين Power Automate وD365 (Premium)، والمساعد الذكي على ملفات SharePoint.','A direct Power Automate connection to D365 (Premium), and the assistant on SharePoint files.')]])}</div>${chips(5)}`,
-()=>`<h2>${tr('حوالي 12 أسبوع، والبداية بشركة واحدة','About 12 weeks, starting with one company')}</h2><div class="gt">${P.map((p,i)=>`<b>${en()?PE[i][0]:p[0]}</b><div><i class="a" style="--i:${i};width:${p[2]/12*100}%;margin-inline-start:${p[1]/12*100}%"><bdi dir="ltr">${p[1]+1}–${p[1]+p[2]}</bdi></i></div>`).join('')}</div><p class="note" style="color:#4a5262">${tr('الأرقام هي أسابيع التنفيذ، والجدول تقديري.','Numbers are project weeks; the schedule is an estimate.')}</p>`,
-()=>`<h2>${tr('محتاجين أربع قرارات علشان نبدأ','We need four decisions to start')}</h2><div class="g g2">${cards([[tr('الشركة التجريبية','The pilot company'),tr('شركة واحدة نطبق عليها التعيين الأول','One company where we apply the new hire process first')],[tr('مالك من كل إدارة','An owner in each department'),tr('مسؤول عن مهام إدارته ومحتوى صفحتها','Responsible for its tasks and page content')],[tr('لائحة الصلاحيات','The authority matrix'),tr('مين يوافق على إيه، وبأي حدود، ومين البديل','Who approves what, up to which limit, and who substitutes')],[tr('مين يشوف الموقوفين','Who sees holds'),tr('حالة الموردين والعملاء وأسباب الإيقاف','Vendor and customer status, and the reasons')]])}</div>`];
-const WP=[[50,50],...Array.from({length:9},(_,k)=>[50+39*Math.sin(k*Math.PI*2/9),51-37*Math.cos(k*Math.PI*2/9)])],
- TP=[[50,50],[50,10],[82,14],[85,38],[84,64],[69,89],[31,89],[16,64],[15,38],[18,14]];
-let geo=[],tok=0;
-const still=matchMedia('(prefers-reduced-motion:reduce)');
-function stage(){
- $('world').innerHTML='<svg aria-hidden="true"></svg>'+N.map((n,i)=>`<button type="button" class="nd ${n[0]} ${i?'':'root0'}" data-n="${i}" dir="${en()?'ltr':'rtl'}">${n[1]}<span>${en()?n[3]:n[2]}</span></button>`).join('');
- $('scenes').innerHTML=N.map((n,i)=>`<div class="sc ${n[0]}" data-s="${i}"><div>${SC[i]()}</div></div>`).join('');
- $('prev').textContent=tr('السابق','Back');$('home').textContent=tr('الخريطة','Map');$('nt').textContent=tr('ملاحظات','Notes');$('stage').ariaLabel=tr('العرض على الخريطة','Presentation on the map');
- place();paint();
-}
-function place(){
- const W=$('view').clientWidth,H=$('view').clientHeight,tall=W<820,c=tall?TP:WP,d=tall?Math.min(W*.255,H*.17):Math.min(H*.205,W*.125),d0=d*1.38;
- geo=c.map((p,i)=>({x:(en()?p[0]:100-p[0])/100*W,y:p[1]/100*H,d:i?d:d0}));
- $('world').querySelectorAll('.nd').forEach((e,i)=>{const g=geo[i];e.style.cssText=`left:${g.x}px;top:${g.y}px;width:${g.d}px;height:${g.d}px`});
- $('world').querySelector('svg').innerHTML=geo.slice(1).map(g=>`<line x1="${geo[0].x}" y1="${geo[0].y}" x2="${g.x}" y2="${g.y}"/>`).join('');
- $('world').style.transform=cam(SEQ[S.step]);
- document.querySelectorAll('.sc').forEach(e=>{const b=e.firstElementChild,q=getComputedStyle(e),w=W-2*parseFloat(q.paddingLeft),h=H-2*parseFloat(q.paddingTop),big=w>=1120;b.style.zoom=1;b.style.width=big?'1120px':'100%';const k=h/b.offsetHeight;b.style.zoom=big?Math.max(1,Math.min(w/1120,k*.94,1.7)):Math.max(.82,Math.min(1,k*.99))});
+()=>h('الحل: مكان واحد لكل الطلبات','The answer: one place for every request','موقع داخلي بسيط يفتحه كل موظف. وما بعد الطلب يتم وحده.','A simple internal site every employee can open. What follows the request happens by itself.')+`<div class="g steps">${three([[ic(I.form),tr('الموظف يطلب','The employee asks'),tr('يملأ استمارة قصيرة','Fills in a short form')],[ic(I.send),tr('الطلب يصل وحده','The request travels'),tr('إلى الشخص المسؤول عنه','To the person responsible')],[ic(I.ok),tr('الموظف يعرف النتيجة','The employee gets an answer'),tr('برسالة، دون أن يسأل أحداً','By message, without chasing')]])}</div>`,
+()=>h('في شركات كثيرة، الطلب البسيط يأخذ وقتاً طويلاً','In many companies, a simple request takes a long time')+`<div class="g">${three([[`<svg viewBox="0 0 120 80" aria-hidden="true">${pics[0]}</svg>`,tr('رسائل كثيرة','Too many messages'),tr('الموظف يراسل كل قسم على حدة','The employee writes to each department separately')],[`<svg viewBox="0 0 120 80" aria-hidden="true">${pics[1]}</svg>`,tr('انتظار بلا إجابة','Waiting with no answer'),tr('لا أحد يعرف أين توقف الطلب','Nobody knows where the request stopped')],[`<svg viewBox="0 0 120 80" aria-hidden="true">${pics[2]}</svg>`,tr('أسئلة متكررة','The same questions'),tr('من المسؤول؟ وأين أجد الاستمارة؟','Who is responsible? Where is the form?')]])}</div>`,
+()=>h('سارة تبدأ العمل يوم الأحد، وكل شيء جاهز','Sara starts on Sunday, and everything is ready','استمارة واحدة تكفي، وكل قسم يعرف المطلوب منه.','One form is enough, and each department knows its part.')+`<div class="sp"><div class="k red big a" style="--i:0"><b>${tr('استمارة واحدة','One form')}</b>${tr('قسم الموظفين يكتب: سارة، محاسبة، تبدأ الأحد','The HR department writes: Sara, accountant, starts Sunday')}</div><div>${[[tr('الدعم التقني','IT support'),tr('يجهز اللابتوب والإيميل','Prepares laptop and email')],[tr('الشؤون الإدارية','Office admin'),tr('تجهز المكتب وبطاقة الدخول','Prepares desk and entry card')],[tr('الرواتب','Payroll'),tr('تسجل بيانات سارة','Registers Sara')],[tr('المدير','Her manager'),tr('يختار زميلاً يستقبلها','Picks a colleague to welcome her')]].map((x,i)=>`<div class="li a" style="--i:${i+1}">${tick}<span><b>${x[0]}</b><br>${x[1]}</span></div>`).join('')}</div></div>`,
+()=>h('المدير يوافق بضغطة زر','The manager approves with one tap','جرّب أنت: اضغط على أحد الزرين.','Try it: press one of the buttons.')+`<div class="sp"><div class="card a" style="--i:0"><b>${tr('طلب إجازة','Leave request')}</b><div><p>${tr('سارة تطلب إجازة 5 أيام','Sara is asking for 5 days off')}</p>${okd?`<p class="ok" role="status">${okd==='y'?tr('تمت الموافقة، ووصلت رسالة إلى سارة.','Approved, and Sara got a message.'):tr('رُفض الطلب، ووصل السبب إلى سارة.','Declined, and Sara was told why.')}</p><div class="yn"><button type="button" data-ok="" style="background:#fff;color:#0b4f8a">${tr('جرّب مرة أخرى','Try again')}</button></div>`:`<div class="yn"><button type="button" data-ok="y">${tr('موافقة','Approve')}</button><button type="button" data-ok="n">${tr('رفض','Decline')}</button></div>`}</div></div><div>${[[tr('الطلب لا يضيع','Nothing gets lost'),tr('كل طلب محفوظ بتاريخه ونتيجته','Every request is saved with its date and result')],[tr('الطلب لا يتأخر','Nothing gets stuck'),tr('إذا تأخر الرد، يصل تذكير للمدير','If there is no reply, the manager gets a reminder')]].map((x,i)=>`<div class="li a" style="--i:${i+1}"><span><b>${x[0]}</b><br>${x[1]}</span></div>`).join('')}</div></div>`,
+()=>h('دليل واحد يجيب عن أسئلة الموظفين','One guide answers employees’ questions')+`<div class="qa">${[['كيف أطلب إجازة؟','How do I ask for leave?','من صفحة الطلبات، باستمارة قصيرة.','On the requests page, with a short form.'],['اللابتوب لا يعمل، من أكلم؟','My laptop is broken. Who do I contact?','الدعم التقني، واسم المسؤول مكتوب في صفحتهم.','IT support. The contact name is on their page.'],['ما قواعد السفر للعمل؟','What are the business travel rules?','في صفحة القواعد، وتجد فيها أحدث نسخة فقط.','On the policies page, which shows only the latest version.']].map((x,i)=>`<div class="a" style="--i:${i}"><p>${tr(x[0],x[1])}</p><p>${tr(x[2],x[3])}</p></div>`).join('')}</div>`,
+()=>h('قبل الشراء، يعرف الموظف مع من يتعامل','Before buying, employees know who to deal with','المورد هو أي شركة نشتري منها. لكل مورد حالة واضحة.','A supplier is any company we buy from. Each one has a clear status.')+`<div class="sp"><div>${[['شركة القرطاسية','Stationery supplier',0],['شركة الأثاث','Furniture supplier',0],['شركة الصيانة','Maintenance supplier',1]].map((x,i)=>`<div class="li a" style="--i:${i}"><span><b>${tr(x[0],x[1])}</b></span><i class="${x[2]?'x':''}">${x[2]?tr('موقوف مؤقتاً','On hold'):tr('يمكن التعامل','OK to use')}</i></div>`).join('')}<p style="font-size:15px;color:#465066">${tr('أمثلة للتوضيح','Examples only')}</p></div><div class="k red big a" style="--i:3"><b>${tr('حماية من الخطأ','Protection from mistakes')}</b>${tr('إذا كان المورد موقوفاً، يمنع النظام الشراء منه.','If a supplier is on hold, the system stops the purchase.')}</div></div>`,
+()=>h('كل هذا ببرامج مكتبية معروفة','All of this uses familiar office software','كل برنامج له دور واحد:','Each program has one job:')+`<div class="tl">${[['Microsoft Forms','الاستمارة التي يملؤها الموظف','The form the employee fills in'],['Power Automate','يوصل الطلب إلى الشخص الصحيح','Delivers the request to the right person'],['Teams','يعرض للمدير زر الموافقة','Shows the manager the approve button'],['SharePoint','الموقع الداخلي ودليل الشركة','The internal site and company guide'],['Dynamics 365','نظام الحسابات والمشتريات والرواتب','The accounts, purchasing and payroll system']].map((x,i)=>`<div class="a" style="--i:${i}"><b>${x[0]}</b><span>${tr(x[1],x[2])}</span></div>`).join('')}</div>`];
+const WP=[[50,50],...Array.from({length:6},(_,k)=>[50+36*Math.sin(k*Math.PI/3),50-33*Math.cos(k*Math.PI/3)])],TP=[[50,50],[50,13],[80,31],[80,69],[50,87],[20,69],[20,31]];
+const still=matchMedia('(prefers-reduced-motion:reduce)'),scs=()=>document.querySelectorAll('.sc');
+function build(){
+ $('world').innerHTML='<svg aria-hidden="true"></svg>'+N.map((n,i)=>`<button type="button" class="nd ${n[0]} ${i?'':'root0'}" data-n="${i}" dir="${en()?'ltr':'rtl'}">${ic(I[n[1]])}<span>${tr(n[2],n[3])}</span></button>`).join('');
+ $('scenes').innerHTML=N.map((n,i)=>`<div class="sc ${n[0]}" data-s="${i}"><div>${SC[i]()}</div></div>`).join('');place();paint();
 }
 function cam(n){if(n<0)return'translate(0px,0px) scale(1)';const W=$('view').clientWidth,H=$('view').clientHeight,g=geo[n],z=Math.hypot(W,H)/g.d*1.12;return`translate(${W/2-g.x*z}px,${H/2-g.y*z}px) scale(${z})`}
+function place(){
+ const W=$('view').clientWidth,H=$('view').clientHeight,tall=W<820,c=tall?TP:WP,d=tall?Math.min(W*.3,H*.2):Math.min(H*.255,W*.16);
+ geo=c.map((p,i)=>({x:(en()?p[0]:100-p[0])/100*W,y:p[1]/100*H,d:i?d:d*1.25}));
+ $('world').querySelectorAll('.nd').forEach((e,i)=>{const g=geo[i];e.style.cssText=`left:${g.x}px;top:${g.y}px;width:${g.d}px;height:${g.d}px`});
+ $('world').querySelector('svg').innerHTML=geo.slice(1).map(g=>`<line x1="${geo[0].x}" y1="${geo[0].y}" x2="${g.x}" y2="${g.y}"/>`).join('');$('world').style.transform=cam(SEQ[step]);
+ scs().forEach(e=>{const b=e.firstElementChild,q=getComputedStyle(e),w=W-2*parseFloat(q.paddingLeft),hh=H-2*parseFloat(q.paddingTop),big=w>=1000;b.style.zoom=1;b.style.width=big?'1000px':'100%';const k=hh/b.offsetHeight;b.style.zoom=big?Math.max(1,Math.min(w/1000,k*.94,1.7)):Math.max(.82,Math.min(1,k*.99))});
+}
 function paint(){
- const n=SEQ[S.step],last=S.step===SEQ.length-1;
- $('world').classList.toggle('zoom',n>=0);
- document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',+e.dataset.s===n));
- $('world').querySelectorAll('.nd').forEach((e,i)=>{e.classList.toggle('seen',S.seen.includes(i));e.tabIndex=n<0?0:-1});
- $('prev').disabled=S.step===0;$('next').textContent=S.step===0?tr('ابدأ العرض','Start show'):last?tr('من الأول','Start over'):tr('التالي','Next');
- $('home').disabled=n<0;$('dots').innerHTML=SEQ.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('');
- $('nt').setAttribute('aria-pressed',S.nt);const nh=!S.nt;if($('notes').hidden!==nh)$('notes').hidden=nh;
- $('notes').innerHTML=`<p>${n<0?tr('عرّف بالمشروع في جملة: مكان واحد يطلب منه الموظف أو يلاقي فيه إجابته، والباقي يمشي لوحده.','Introduce it in one line: one place to make a request or find an answer, and the rest runs by itself.'):en()?N[n][5]:N[n][4]}</p>`;
- $('fs').textContent=S.full?tr('خروج','Exit'):innerWidth<821?tr('تكبير','Expand'):tr('ملء الشاشة','Full screen');$('stage').classList.toggle('full',S.full);
+ const n=SEQ[step],last=step===SEQ.length-1;$('world').classList.toggle('zoom',n>=0);scs().forEach(e=>e.classList.toggle('on',+e.dataset.s===n));
+ $('world').querySelectorAll('.nd').forEach((e,i)=>{e.classList.toggle('seen',seen.includes(i));e.tabIndex=n<0?0:-1});
+ $('prev').textContent=tr('السابق','Back');$('prev').disabled=!step;$('next').textContent=!step?tr('ابدأ الشرح','Start'):last?tr('أعد الشرح','Start again'):tr('التالي','Next');$('home').textContent=tr('الخريطة','Map');$('home').disabled=n<0;
+ $('cnt').textContent=!step?tr('7 خطوات قصيرة','7 short steps'):last?tr('انتهى الشرح','The end'):tr(`${step} من 7`,`${step} of 7`);$('fs').textContent=full?tr('خروج','Exit'):tr('تكبير','Expand');$('stage').classList.toggle('full',full);
 }
 function go(k){
- k=Math.max(0,Math.min(SEQ.length-1,k));if(k===S.step)return;
- const a=SEQ[S.step],b=SEQ[k],w=$('world'),from=cam(a),to=cam(b),my=++tok;S.step=k;okd=false;
- if(b===3)document.querySelector('.sc[data-s="3"]>div').innerHTML=SC[3]();
- if(b>=0&&!S.seen.includes(b))S.seen.push(b);
- document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));w.classList.remove('zoom');w.getAnimations().forEach(x=>x.cancel());w.style.transform=to;
- if(still.matches||a===b)return paint();
- const two=a>=0&&b>=0,ms=two?1250:750;
- w.animate(two?[{transform:from,easing:'cubic-bezier(.2,.7,.3,1)'},{transform:cam(-1),offset:.46,easing:'cubic-bezier(.6,0,.7,.4)'},{transform:to}]:[{transform:from},{transform:to}],{duration:ms,easing:two?'linear':b<0?'cubic-bezier(.2,.7,.3,1)':'cubic-bezier(.6,0,.7,.4)'});
+ k=Math.max(0,Math.min(SEQ.length-1,k));if(k===step)return;const a=SEQ[step],b=SEQ[k],w=$('world'),from=cam(a),to=cam(b),my=++tok;step=k;
+ if(okd){okd='';document.querySelector('.sc[data-s="3"]>div').innerHTML=SC[3]()}if(b>=0&&!seen.includes(b))seen.push(b);
+ scs().forEach(e=>e.classList.remove('on'));w.classList.remove('zoom');w.getAnimations().forEach(x=>x.cancel());w.style.transform=to;if(still.matches||a===b)return paint();
+ const two=a>=0&&b>=0,ms=two?1250:750;w.animate(two?[{transform:from,easing:'cubic-bezier(.2,.7,.3,1)'},{transform:cam(-1),offset:.46,easing:'cubic-bezier(.6,0,.7,.4)'},{transform:to}]:[{transform:from},{transform:to}],{duration:ms,easing:two?'linear':b<0?'cubic-bezier(.2,.7,.3,1)':'cubic-bezier(.6,0,.7,.4)'});
  setTimeout(()=>{if(my===tok)paint()},ms*(b<0?.3:.9));
 }
-const next=()=>go(S.step===SEQ.length-1?0:S.step+1),prev=()=>go(S.step-1);
-function full(v){S.full=v;paint();if(v)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('stage').focus({preventScroll:true})}
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S?.full){S.full=false;paint()}});
-$('next').onclick=next;$('prev').onclick=prev;$('home').onclick=()=>go(S.step>6?SEQ.length-1:0);$('nt').onclick=()=>{S.nt=!S.nt;paint()};$('fs').onclick=()=>full(!S.full);
-$('view').addEventListener('click',e=>{const n=e.target.closest('[data-n]'),l=e.target.closest('[data-l]');if(n)go(SEQ.indexOf(+n.dataset.n));if(l){S.cur=l.dataset.l.split('-').map(Number);sheet();$('sheet').querySelector('[data-x]').focus({preventScroll:true})}
- if(e.target.closest('[data-ok]')){okd=okd?false:e.target.closest('[data-ok]').dataset.ok||'y';const s=document.querySelector('.sc[data-s="3"]>div');s.innerHTML=SC[3]();s.querySelectorAll('.a').forEach(x=>x.style.animation='none');s.querySelector('[data-ok]').focus({preventScroll:true})}});
-let tx=null;$('view').addEventListener('touchstart',e=>{tx=e.touches.length===1&&!e.target.closest('.ch')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
-$('view').addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[0].clientX-tx[0],dy=e.changedTouches[0].clientY-tx[1];tx=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)(dx>0)===!en()?next():prev()},{passive:true});
-addEventListener('keydown',e=>{if(!S||/INPUT|SELECT/.test(e.target.tagName))return;const r=$('stage').getBoundingClientRect();if(!S.full&&(r.bottom<200||r.top>innerHeight/2))return;
- if(e.key==='Escape'){if(!S.cur&&S.full)full(false)}else if(S.cur)return;else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();(e.key==='ArrowRight')===en()?next():prev()}else if(e.key==='PageDown'||(e.key===' '&&S.full&&e.target.tagName!=='BUTTON')){e.preventDefault();next()}else if(e.key==='PageUp'){e.preventDefault();prev()}},true);
-const so=new ResizeObserver(()=>S&&place());so.observe($('view'));
-const flat=[];M.forEach((b,i)=>b[1].forEach((l,j)=>flat.push([i,j])));
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let S;
-const ME=[
-['New hire',[
-['New hire form','HR fills in one form, and it creates a request for each department automatically.',['Create a “New hires” list with name, job, company, manager and start date.','Build the form, and have the flow save each response as a row in the list.','The flow reads the selected needs and creates a task only for the departments involved.','Salary and civil ID stay out of the general form; they belong in the restricted HR file.'],'Forms, Lists, Power Automate','Human Resources'],
-['IT tasks','Email, device and D365 access ready before day one.',['A separate task for each item: account, licence, device, printer, access.','D365 access follows the job role, and the manager approves it.','When IT closes the task, HR and the manager are notified.'],'Planner or Lists, Teams','IT'],
-['Procurement and admin tasks','Desk, car, uniform and access card.',['If the device is in stock, record it as custody; if not, raise a purchase request.','The purchase request itself is made in D365, for budget and stock control.','The employee confirms receipt electronically.'],'Power Automate, D365','Procurement and Admin'],
-['Payroll and finance','Employee record in D365 Payroll and transfer details.',['The flow alerts payroll with a link to the row, without sensitive data.','Payroll registers the employee in D365 and enters the number in the list.','That employee number becomes the key that links every system.'],'D365 Payroll, Outlook','Payroll'],
-['Leaving the company','The same idea in reverse: close accounts and collect assets.',['HR records the last working day.','Immediate tasks: disable the account, remove D365 access, collect assets.','The final settlement stays open until every department has finished.'],'Lists, Approvals','HR and IT']]],
-['Approvals',[
-['Leave','The employee asks, and the manager approves from Teams or email.',['The direct manager is read from the Microsoft 365 user profile, so the Manager field must be correct.','After approval, HR records it in D365 Payroll.','A copy goes to the department calendar.'],'Forms or Lists, Approvals','HR'],
-['Purchase requests','These stay inside D365 and are not rebuilt outside it.',['Use the D365 purchase requisition workflow with amount limits.','The portal holds only a direct link and a short guide.','Budget, vendor and receipt stay in one place, with no double entry.'],'D365 workflow','Procurement'],
-['Advances and expenses','A request with attachments, approved by the manager, then finance.',['Sequential approval: the manager, then finance.','Invoices are uploaded to a SharePoint library linked to the request number.','The accounting entry is made in D365 after approval.'],'Lists, Approvals, D365','Finance'],
-['System access','Who asked for what, who approved it, and when.',['The request states the system, role and duration.','The manager approves, then the system owner.','This log is your evidence when the auditor asks.'],'Forms, Approvals','IT'],
-['Custody and devices','One record for every device and who holds it.',['A device list: serial number, company, holder, date.','Handover and return are confirmed by the employee.','If the device is a fixed asset, enter its D365 asset number.'],'Lists, Approvals','IT and Finance']]],
-['Knowledge hub',[
-['Company guide and relationships','Who we are, the group’s companies, and who belongs to whom.',['A page for each company: activity, manager, and D365 code.','The org chart comes from Microsoft 365 data, so it updates itself.','A map shows which company serves or sells to which.'],'SharePoint','Management and HR'],
-['A page for each department','The same template everywhere, so nobody gets lost.',['Four fixed sections: what we do, how to request, forms, who to contact.','Each department has one responsible editor.','Start with HR, IT, Procurement and Finance.'],'SharePoint','Each department manager'],
-['Policies and procedures','One approved version of every policy.',['A library with version number, owner and review date.','Published after the department manager approves.','The owner is alerted a month before the review date.'],'SharePoint, Approvals','Quality or HR'],
-['Forms library','All forms on one page, grouped by need.',['Group by the employee’s question: “I want leave”, “I have a device problem”.','Retire the old Word and Excel versions.','Add the page as a tab in Teams.'],'SharePoint, Teams','HR and IT'],
-['Assistant that answers questions','Employees ask in Arabic, and answers come from company files.',['Start it once the content is clean, because it answers only from what exists.','It respects file permissions, so review those first.','It needs a Copilot licence or pay-as-you-go billing.'],'SharePoint agents','IT']]],
-['Vendors and customers',[
-['Authorised vendors','A list any employee checks before asking for a quote.',['D365 is the only source; the portal just displays it.','Show name, activity, company and status.','Start with a weekly export, then connect directly.'],'D365, Lists','Procurement'],
-['Blocked vendors','The hold is set in D365, so it really stops the transaction.',['Use Vendor hold in D365: invoices, payments, requisitions, purchase orders, or all.','Enter the reason and the end date, if there is one.','Only Procurement and Finance see the reason; everyone else sees the status.'],'D365','Procurement and Finance'],
-['Blocked customers','Sales knows before making the customer a promise.',['The hold and credit limit sit on the D365 customer record.','The portal shows the status to the sales team only.','Releasing a hold needs a request and Finance approval.'],'D365, Approvals','Finance'],
-['New vendor request','A form with documents, then review, then creation in D365.',['Required: commercial registration, contact details, activity.','Confirm bank details by calling a known number before entry.','Procurement approves, then Finance, and then the vendor is created.'],'Forms, Approvals, D365','Procurement'],
-['Live updates from D365','When a vendor is put on hold, the list updates right away.',['The D365 F&O connector in Power Automate is Premium.','An alternative to study: show the list in the reports portal, if it is connected to the same data.','Don’t start here; a weekly export is enough for launch.'],'Power Automate Premium','IT']]],
-['Employee journey',[
-['Before day one','A welcome message, with everything ready.',['An email with the address, time, and who will meet them.','HR sees readiness on one dashboard.'],'Outlook, Lists','HR'],
-['Day one','A tour, device, account and company guide.',['A “Start here” page on the portal.','Electronic confirmation of the items received.','An introduction to the manager and assigned buddy.'],'SharePoint, Approvals','HR and the manager'],
-['First week','Policies and core systems.',['Read the key policies and confirm through a form.','Short D365 videos matched to the job.','A simple five-question quiz.'],'Forms, Stream','The manager and IT'],
-['First month','Follow-up and employee feedback.',['A feedback form is sent automatically 30 days after the start date.','A short review with the manager.','Repeated questions become a page in the knowledge hub.'],'Forms, Power Automate','HR']]],
-['Operation and governance',[
-['Flow ownership','The system keeps running when someone leaves.',['Flows and forms belong to a service account or group, not a personal account.','Every flow has a second owner.','One licence on a shared account for a Premium flow used by many people is not compliant.'],'Power Automate','IT'],
-['Reminders and escalation','No request sits forgotten on a desk.',['A reminder after two days, and escalation to the next manager after four.','A flow run lasts 30 days at most, so long requests are split across two flows.','Every approver has a named substitute during leave.'],'Power Automate','IT'],
-['Permissions and privacy','Everyone sees only what concerns them.',['Groups by department and company, not individual names.','HR and Finance sites are separate from the general portal.','Review permissions every 3 months.'],'SharePoint, Entra ID','IT'],
-['Tracking dashboard','How many requests are open, and who is holding them.',['Power BI directly on the lists.','Measures: approval time, overdue requests, new hire readiness.','Sharing with managers needs a suitable Power BI licence.'],'Power BI','IT']]]
-];
-const AE=[
-['Leave',['Employee fills in the form|Type, dates and substitute','Direct manager|Approves or rejects in Teams','Human Resources|Checks the balance','D365 Payroll|Leave is recorded'],'If the request waits two days, the manager gets a reminder.'],
-['Advance or expense',['Employee|Amount, reason and invoices','Direct manager|Confirms the need','Finance|Checks the account and budget','D365|Entry and payment'],'Large amounts also need the finance manager’s approval, above the limit you set.'],
-['Purchase',['Requester|Purchase request in D365','Manager|Based on the amount limit','Procurement|Quotes from authorised vendors','D365|Purchase order and receipt'],'The whole request stays in D365. The portal is only a link, which avoids double entry.'],
-['System access',['Employee|System, role and duration','Manager|Confirms the job needs it','System owner|Checks for conflicting access','IT|Activates and closes the request'],'Temporary access has an end date and an alert to IT.'],
-['New vendor',['Requester|Documents and activity','Procurement|Qualification and comparison','Finance|Confirms bank details by phone','D365|Vendor created and shown in the list'],'The person who requests the vendor should not be the one who approves it.'],
-['Publish a policy',['Owning department|Uploads the draft','Department manager|Reviews','Senior management|Approves','SharePoint|Published, and employees notified'],'The old version stays in the version history automatically.']];
-const VE=[['Al Noor Stationery','Vendor','Authorised','Order as usual through Procurement'],['Al Ofuq Supplies','Vendor','Fully on hold','Do not order; ask Procurement for an alternative'],['Gulf Spare Parts','Vendor','Payment on hold','Orders are allowed; payment is with Finance'],['Tech Corner','Vendor','Authorised','IT equipment vendor'],['Rapid Construction','Customer','On hold','Do not open a sales order before Finance approves'],['Al Waha Showroom','Customer','Active','Deal as usual']];
-const PE=[['Foundation','SharePoint site, groups and licence review'],['Joining and leaving','Form, tasks and reminders, piloted in one company'],['Approvals','Leave, advances, access and custody'],['Knowledge hub','Department pages, policies and vendor lists'],['Rollout and measurement','Other companies, training and the dashboard']];
-const NE=['Laptop','Email and Teams','D365 access','Desk and phone','Car','Uniform and access card'];
-const TE=[['Start here','New employee guide'],['Request','All forms and approvals'],['Departments','Who does what and who to contact'],['Policies','Latest approved version']];
-const DE={'IT':'IT','المشتريات':'Procurement','الشؤون الإدارية':'Administration','الرواتب':'Payroll','المدير المباشر':'Direct manager','إنشاء الإيميل وحساب Teams':'Create the email and Teams account','تجهيز اللابتوب وتسليمه':'Prepare and hand over the laptop','فتح صلاحيات D365 حسب الوظيفة':'Open D365 access for the role','التأكد من توفر لابتوب، أو طلب شراء':'Check laptop stock, or raise a purchase request','توفير السيارة':'Arrange the car','طلب الزي':'Order the uniform','تجهيز المكتب والتليفون':'Set up the desk and phone','إصدار بطاقة الدخول':'Issue the access card','تسجيل الموظف في D365 Payroll':'Register the employee in D365 Payroll','تحديد زميل مرافق وخطة أول أسبوع':'Assign a buddy and plan the first week'};
-const en=()=>S?.lang==='en',tr=(a,e)=>en()?e:a,dx=t=>en()?DE[t]||t:t;
-const leaf=(i,j)=>{const a=M[i][1][j],e=ME[i][1][j];return en()?[e[0],a[1],e[1],e[2],e[3],e[4]]:a},bname=i=>en()?ME[i][0]:M[i][0];
-const boot=d=>{
- const s0=new Date();s0.setDate(s0.getDate()+14);while([5,6].includes(s0.getDay()))s0.setDate(s0.getDate()+1);
- let sl;try{sl=localStorage.getItem('map-lang')}catch{}
- S=Object.assign({lang:location.hash==='#en'?'en':location.hash==='#ar'?'ar':sl==='en'?'en':'ar',open:innerWidth>1020?[0,1,2,3,4,5]:[0],cur:null,step:0,seen:[],nt:false,full:false,ap:0,q:'',vq:'',done:[],sent:null,f:{nm:'أحمد سالم',job:'محاسب',co:0,dt:iso(s0),n:need.filter(n=>n[2]).map(n=>n[0])}},d&&d.f?d:{});
- $('nm').value=S.f.nm;$('job').value=S.f.job;$('co').selectedIndex=S.f.co;$('dt').value=S.f.dt;$('q').value=S.q;$('vq').value=S.vq;
- if(!S.sent)S.sent=structuredClone(S.f);
- lang();
-};
-const stat=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.innerHTML,e.dataset.en]);
-function lang(){
- const h=document.documentElement;h.lang=en()?'en':'ar';h.dir=en()?'ltr':'rtl';document.title=tr('خريطة أتمتة الشركة','Company automation map');
- stat.forEach(([e,a,b])=>e.innerHTML=en()?b:a);
- $('lang').textContent=en()?'العربية':'English';$('lang').lang=en()?'ar':'en';
- $('q').placeholder=tr('ابحث: إجازة، مورد، لابتوب','Search: leave, vendor, device');$('q').ariaLabel=tr('بحث في الخريطة','Search the map');
- $('vq').placeholder=tr('اكتب اسم مورد أو عميل','Type a vendor or customer');$('vq').ariaLabel=tr('بحث الموردين والعملاء','Search vendors and customers');
- for(const [k,a,b] of [['nm','أحمد سالم','Ahmed Salem'],['job','محاسب','Accountant']])for(const f of [S.f,S.sent])if(f[k]===(en()?a:b))f[k]=en()?b:a;
- $('nm').value=S.f.nm;$('job').value=S.f.job;
- $('needs').innerHTML=need.map((n,i)=>`<label><input type="checkbox" id="n-${n[0]}" ${S.f.n.includes(n[0])?'checked':''}>${en()?NE[i]:n[1]}</label>`).join('');
- $('tiles').innerHTML=[['ابدأ من هنا','دليل الموظف الجديد'],['اطلب','كل الفورمات والموافقات'],['الإدارات','مين بيعمل إيه ومين تكلم'],['السياسات','آخر نسخة معتمدة']].map((t,i)=>en()?TE[i]:t).map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
- $('gan').innerHTML=P.map((p,i)=>en()?[PE[i][0],p[1],p[2],PE[i][1]]:p).map(p=>`<div class="gr"><div><h3>${p[0]}</h3><p>${p[3]}</p></div><div class="trk"><i style="width:${p[2]/12*100}%;margin-inline-start:${p[1]/12*100}%">${p[1]+1} ${tr('إلى','to')} ${p[1]+p[2]}</i></div></div>`).join('')+`<p>${tr('الأرقام على الأشرطة هي أسابيع التنفيذ.','The numbers on the bars are project weeks.')}</p>`;
- stage();map();sheet();sim();appr();ven();
-}
-function map(){
- const q=S.q.trim(),hit=(l,i,j)=>q&&[l,ME[i][1][j]].flat(2).join(' ').toLowerCase().includes(q.toLowerCase());let n=0;
- const h=i=>{const b=M[i],hs=b[1].map((l,j)=>hit(l,i,j)),any=hs.some(Boolean),op=q?any:S.open.includes(i);n+=hs.filter(Boolean).length;
-  return `<div class="br ${q&&!any?'dim':''}"><button class="bb" id="b${i}" data-b="${i}" aria-expanded="${op}">${bname(i)}<small>${b[1].length} ${tr('بنود','items')} ${op?'':'+'}</small></button>${op?`<ul class="lv">${b[1].map((l,j)=>`<li><button data-l="${i}-${j}" class="${hs[j]?'hit':q?'dim':''}"><span>${leaf(i,j)[0]}</span>${l[1]?`<i class="lic">${tr('ترخيص','Licence')}</i>`:''}</button></li>`).join('')}</ul>`:''}</div>`};
- $('sr').innerHTML=[0,1,2].map(h).join('');$('sl').innerHTML=[3,4,5].map(h).join('');
- $('all').textContent=S.open.length===6?tr('اقفل الكل','Collapse all'):tr('افتح الكل','Expand all');
- $('mapnote').textContent=q?(n?tr(`لقينا ${n} بند.`,`${n} ${n===1?'item':'items'} found.`):tr('مفيش نتيجة؛ جرّب كلمة تانية.','No results; try another word.')):tr('«ترخيص» يعني البند ممكن يحتاج ترخيص أو تكلفة استخدام إضافية. الباقي يشتغل بالأدوات القياسية في Microsoft 365 أو من داخل D365.','“Licence” means the item may need an extra licence or usage cost. Everything else runs on the standard Microsoft 365 tools or inside D365.');
- lines();
-}
-function lines(){
- const m=$('map'),o=m.getBoundingClientRect(),R=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top,y:(r.top+r.bottom)/2-o.top}},wide=getComputedStyle(m).display==='grid',rt=R($('root'));let p='';
- const link=(a,b,c)=>{if(wide){const right=b.l>=a.r-2,x1=right?a.r-3:a.l+3,x2=right?b.l:b.r,k=(x1+x2)/2;p+=`<path class="${c}" d="M${x1} ${a.y}C${k} ${a.y} ${k} ${b.y} ${x2} ${b.y}"/>`}
-  else if(en()){const x=a.l+14;p+=`<path class="${c}" d="M${x} ${a.b}V${b.y-12}Q${x} ${b.y} ${x+10} ${b.y}H${b.l}"/>`}
-  else{const x=a.r-14;p+=`<path class="${c}" d="M${x} ${a.b}V${b.y-12}Q${x} ${b.y} ${x-10} ${b.y}H${b.r}"/>`}};
- m.querySelectorAll('.br').forEach(e=>{const b=R(e.querySelector('.bb'));link(rt,b,'b');e.querySelectorAll('.lv button').forEach(l=>link(b,R(l),''))});
- m.querySelector('svg').innerHTML=p;
-}
-function sheet(){
- const e=$('sheet');e.hidden=!S.cur;if(!S.cur)return;const [i,j]=S.cur,l=leaf(i,j);
- e.innerHTML=`<header><div><span class="soft">${bname(i)}</span><h3 id="st">${esc(l[0])}</h3></div><button class="btn" data-x>${tr('إغلاق','Close')}</button></header><p>${esc(l[2])}</p><ol>${l[3].map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="facts"><div><b>${tr('الأدوات','Tools')}</b>${esc(l[4])}</div><div><b>${tr('المسؤول المقترح','Suggested owner')}</b>${esc(l[5])}</div><div><b>${tr('الترخيص','Licence')}</b>${l[1]?tr('يحتاج مراجعة ترخيص','Needs a licence check'):tr('بالأدوات القياسية أو D365','Standard tools or D365')}</div></div><div class="nav"><button class="btn" data-m="-1">${tr('السابق','Previous')}</button><button class="btn main" data-m="1">${tr('التالي','Next')}</button></div>`;e.scrollTop=0;
-}
-function due(dt,n){const d=new Date(dt+'T12:00');d.setDate(d.getDate()-n);while([5,6].includes(d.getDay()))d.setDate(d.getDate()-1);return d.toLocaleDateString(tr('ar-EG-u-nu-latn','en-GB'),{weekday:'long',day:'numeric',month:'long'})}
-function sim(){
- const f=S.sent,h=x=>f.n.includes(x),D=[
- ['IT',[h('mail')&&['إنشاء الإيميل وحساب Teams',3],h('laptop')&&['تجهيز اللابتوب وتسليمه',2],h('d365')&&['فتح صلاحيات D365 حسب الوظيفة',2]]],
- ['المشتريات',[h('laptop')&&['التأكد من توفر لابتوب، أو طلب شراء',10],h('car')&&['توفير السيارة',7],h('uni')&&['طلب الزي',7]]],
- ['الشؤون الإدارية',[h('desk')&&['تجهيز المكتب والتليفون',3],h('uni')&&['إصدار بطاقة الدخول',2]]],
- ['الرواتب',[['تسجيل الموظف في D365 Payroll',1]]],
- ['المدير المباشر',[['تحديد زميل مرافق وخطة أول أسبوع',2]]]].map(d=>[d[0],d[1].filter(Boolean)]).filter(d=>d[1].length);
- const ids=D.flatMap(d=>d[1].map(t=>d[0]+t[0])),dn=ids.filter(x=>S.done.includes(x)).length,pc=Math.round(dn/ids.length*100);
- $('res').innerHTML=`<div><h3>${esc(f.nm)}${tr('،',',')} ${esc(f.job)}</h3><p style="margin:0 0 8px">${esc($('co').options[f.co].text)}. ${pc===100?tr('كل حاجة جاهزة، وHR وصله الإشعار.','Everything is ready, and HR has been notified.'):tr(`خلص ${dn} من ${ids.length} مهام. علّم على مهمة علشان تشوف الجاهزية بتتحرك.`,`${dn} of ${ids.length} tasks done. Tick a task to see readiness move.`)}</p><div class="prog"><i style="width:${pc}%"></i></div></div>`+D.map((d,i)=>`<div class="dep" style="animation-delay:${i*70}ms"><header><h3>${dx(d[0])}</h3><span>${en()?d[1].length+(d[1].length===1?' task':' tasks'):d[1].length===1?'مهمة واحدة':d[1].length===2?'مهمتين':d[1].length+' مهام'}</span></header>${d[1].map(t=>`<label class="task"><input type="checkbox" data-t="${d[0]+t[0]}" ${S.done.includes(d[0]+t[0])?'checked':''}><span>${dx(t[0])}</span><time>${tr('قبل','By')} ${due(f.dt,t[1])}</time></label>`).join('')}</div>`).join('');
-}
-function appr(){const Q=en()?AE:A,a=Q[S.ap];$('pick').innerHTML=Q.map((x,i)=>`<button data-a="${i}" aria-pressed="${i===S.ap}">${x[0]}</button>`).join('');$('path').innerHTML=a[1].map(s=>{const[t,d]=s.split('|');return`<li><b>${t}</b>${d}</li>`}).join('');$('why').textContent=a[2]}
-function ven(){const q=S.vq.trim(),r=V.map((v,i)=>[v,VE[i]]).filter(v=>v.flat().join(' ').toLowerCase().includes(q.toLowerCase()));$('vl').innerHTML=r.map(([o,e])=>[...(en()?e:o),o[2].includes('موقوف')]).map(v=>`<div class="vr"><div><b>${v[0]}</b> <span class="soft">${v[1]}</span></div><span class="pill ${v[4]?'x':''}">${v[2]}</span><span>${v[3]}</span></div>`).join('')||`<p>${tr('مش موجود في القائمة. قدّم طلب مورد جديد.','Not in the list. Submit a new vendor request.')}</p>`}
-const read=()=>{S.f={nm:$('nm').value.trim()||tr('موظف جديد','New employee'),job:$('job').value.trim()||tr('وظيفة','Job'),co:$('co').selectedIndex,dt:$('dt').value||S.f.dt,n:need.map(n=>n[0]).filter(n=>$('n-'+n).checked)}};
-$('map').addEventListener('click',e=>{const b=e.target.closest('[data-b]'),l=e.target.closest('[data-l]');if(b){const i=+b.dataset.b;S.open=S.open.includes(i)?S.open.filter(x=>x!==i):[...S.open,i];map();$('b'+i).focus()}if(l){S.cur=l.dataset.l.split('-').map(Number);sheet();$('sheet').querySelector('[data-x]').focus()}});
-$('sheet').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(e.target.closest('[data-x]')){S.cur=null;sheet()}if(m){const k=flat.findIndex(x=>x[0]===S.cur[0]&&x[1]===S.cur[1]);S.cur=flat[(k+ +m.dataset.m+flat.length)%flat.length];sheet()}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&S?.cur){S.cur=null;sheet()}});
-$('lang').onclick=()=>{S.lang=en()?'ar':'en';try{localStorage.setItem('map-lang',S.lang)}catch{}lang()};
-$('all').onclick=()=>{S.open=S.open.length===6?[]:[0,1,2,3,4,5];map()};
-$('q').oninput=e=>{S.q=e.target.value;map()};$('vq').oninput=e=>{S.vq=e.target.value;ven()};
-$('f').addEventListener('input',()=>read());
-$('f').onsubmit=e=>{e.preventDefault();read();S.sent=structuredClone(S.f);S.done=[];sim();$('res').scrollIntoView({block:'nearest'})};
-$('res').addEventListener('change',e=>{const t=e.target.dataset.t;if(!t)return;S.done=e.target.checked?[...S.done,t]:S.done.filter(x=>x!==t);sim();$('res').querySelectorAll('.dep').forEach(d=>d.style.animation='none');[...$('res').querySelectorAll('[data-t]')].find(x=>x.dataset.t===t)?.focus()});
-$('pick').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){S.ap=+a.dataset.a;appr()}});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-hot?.ready?hot.ready(boot):boot(hot?.data);
-const mo=new ResizeObserver(()=>S&&lines());mo.observe($('map'));document.fonts?.ready.then(()=>S&&lines());
+const next=()=>go(step===SEQ.length-1?0:step+1),prev=()=>go(step-1);
+function setFull(v){full=v;paint();if(v)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&full){full=false;paint()}});
+const T=[['laptop','لابتوب','Laptop'],['mail','إيميل','Email'],['desk','مكتب','Desk'],['card','بطاقة دخول','Entry card']],on=new Set(['laptop','desk']);
+const W2={it:['الدعم التقني','IT support'],ad:['الشؤون الإدارية','Office admin'],pay:['الرواتب','Payroll']},TO={laptop:['it','تجهيز اللابتوب','prepare the laptop'],mail:['it','إنشاء الإيميل','create the email account'],desk:['ad','تجهيز المكتب','prepare the desk'],card:['ad','إصدار بطاقة الدخول','issue the entry card']};
+function out(){const r={it:[],ad:[],pay:[tr('تسجيل بيانات سارة','register Sara')]};on.forEach(k=>r[TO[k][0]].push(tr(TO[k][1],TO[k][2])));$('out').innerHTML=Object.keys(r).filter(k=>r[k].length).map(k=>`<div><b>${tr(...W2[k])}</b>${tr('المهمة: ','Task: ')}${r[k].join(tr('، و',' and '))}</div>`).join('')}
+const stat=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
+function lang(){const d=document.documentElement;d.lang=L;d.dir=en()?'ltr':'rtl';document.title=tr('كيف تمشي طلبات الشركة تلقائياً','How company requests can run by themselves');stat.forEach(([e,a,b])=>e.textContent=en()?b:a);$('lang').textContent=en()?'العربية':'English';$('lang').lang=en()?'ar':'en';$('full').href='full.html#'+L;$('stage').ariaLabel=tr('شرح تفاعلي','Interactive explainer');
+ $('ck').innerHTML=T.map(t=>`<label><input type="checkbox" value="${t[0]}" ${on.has(t[0])?'checked':''}>${tr(t[1],t[2])}</label>`).join('');out();build()}
+$('ck').onchange=e=>{e.target.checked?on.add(e.target.value):on.delete(e.target.value);out()};
+$('next').onclick=next;$('prev').onclick=prev;$('home').onclick=()=>go(0);$('fs').onclick=()=>setFull(!full);$('lang').onclick=()=>{L=en()?'ar':'en';try{localStorage.setItem('simple-lang',L)}catch{}lang()};
+$('view').addEventListener('click',e=>{const n=e.target.closest('[data-n]'),o=e.target.closest('[data-ok]');if(n)go(SEQ.indexOf(+n.dataset.n));if(o){okd=o.dataset.ok;const s=document.querySelector('.sc[data-s="3"]>div');s.innerHTML=SC[3]();s.querySelectorAll('.a').forEach(x=>x.style.animation='none');s.querySelector('[data-ok]').focus({preventScroll:true})}});
+let tx=null;$('view').addEventListener('touchstart',e=>{tx=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+$('view').addEventListener('touchend',e=>{if(!tx)return;const x=e.changedTouches[0].clientX-tx[0],y=e.changedTouches[0].clientY-tx[1];tx=null;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.6)(x>0)===!en()?next():prev()},{passive:true});
+addEventListener('keydown',e=>{const r=$('stage').getBoundingClientRect();if(!full&&(r.bottom<200||e.target.tagName==='INPUT'))return;if(e.key==='Escape'&&full)setFull(false);else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();(e.key==='ArrowRight')===en()?next():prev()}else if(e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='PageUp'){e.preventDefault();prev()}});
+let sl;try{sl=localStorage.getItem('simple-lang')}catch{}L=location.hash==='#en'?'en':location.hash==='#ar'?'ar':sl==='en'?'en':'ar';lang();
+const hd=document.querySelector('.head'),fit=()=>document.documentElement.style.setProperty('--hd',hd.offsetHeight+'px');fit();const ho=new ResizeObserver(fit);ho.observe(hd);const ro=new ResizeObserver(place);ro.observe($('view'));document.fonts?.ready.then(place);
 }
 </script>
 </body>
