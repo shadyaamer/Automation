@@ -1,10 +1,10 @@
-# كيف تمشي طلبات الشركة تلقائياً؟ | How company requests can run by themselves
+# بوابة الطلبات | Request portal
 
-شرح تفاعلي مبسط بالعربية والإنجليزية، مناسب لأي قارئ من خارج الشركة أو من خارج مجال التقنية.
+نماذج تفاعلية بالعربية والإنجليزية: افتح أي نموذج، املأه، وشاهد من يصله الطلب ومن يوافق عليه.
 
-A simple interactive explainer in Arabic and English, for readers outside the company or outside IT.
+Interactive forms in Arabic and English: open a form, fill it in, and see who receives and approves the request.
 
-- `index.html`: الشرح المبسط / The simple version
+- `index.html`: بوابة بها 13 نموذجاً / The portal, with 13 forms
 - `full.html`: النسخة التفصيلية بخطوات التنفيذ والتراخيص / The detailed version, with build steps and licences
-- أضف `#en` أو `#ar` إلى الرابط لاختيار اللغة / Add `#en` or `#ar` to the link to choose the language
-- كل البيانات المعروضة أمثلة للتوضيح / All data shown is sample data
+- رابط مباشر لأي نموذج / Direct link to a form: `#ar-leave`, `#en-leave`
+- للتجربة فقط: لا تُرسل أي بيانات ولا تُحفظ / Demo only: no data is sent or saved
