@@ -9,5 +9,6 @@ Interactive forms in Arabic and English: open a form, fill it in, and see who re
 - `full.html`: النسخة التفصيلية السابقة / The earlier detailed version
 - رابط مباشر لأي نموذج / Direct link to a form: `#ar-leave`, `#en-leave`
 - مسارات العمل / Workflows: `#ar-flows`, `#en-flows`
+- لوحة الإدارة / Dashboard: `#ar-dash`, `#en-dash`
 - بنك المعلومات / Knowledge hub: `#ar-guide`, `#en-guide`
 - للتجربة فقط: لا تُرسل أي بيانات، وتُمسح الطلبات عند إغلاق الصفحة / Demo only: no data is sent, and requests are cleared when the page is closed
